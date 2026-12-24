@@ -1,0 +1,4 @@
+.quality-panel{margin-top:10px;display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.quality-results{font-size:13px;color:#526a58;padding:4px 0}
+.quality-results p{margin:4px 0}
+.quality-results button{font-size:12px;padding:4px 9px}

@@ -7,6 +7,7 @@ export async function outline(llm,brief,mode='auto'){
   const prompt='[OUTLINE] 你是演示策划。'+routeRules+' 手动模式优先。返回 JSON 对象 {"engine":"professional|creative","reason":"中文理由","title":"标题","slides":[{"title":"页标题","points":["事实或论点"],"visual":"视觉建议"}]}。忠实使用提供的信息，缺数据标记未知。指定页数必须满足。';
   const r=parseJSON(await llm.complete(msg(prompt,JSON.stringify({brief,mode})),4096));
   if(!Array.isArray(r.slides)||!r.slides.length||r.slides.length>40) throw new Error('大纲页数无效');
+  if(r.slides.length!==Number(brief.pages)) throw new Error('大纲页数与要求不符，请重新生成或手动编排');
   if(r.slides.some(s=>!s || typeof s.title!=='string')) throw new Error('大纲页面格式无效');
   return {title:String(r.title||'演示文稿'),engine:ENGINES.includes(mode)?mode:ENGINES.includes(r.engine)?r.engine:'professional',reason:String(r.reason||'默认专业模式'),slides:r.slides.map((s,i)=>({...s,id:'slide-'+(i+1),points:Array.isArray(s.points)?s.points.map(String):[]}))};
 }
@@ -47,12 +48,18 @@ export function extractHTML(s){
   if(start<0||end<0) throw new Error('HTML 未完整生成，请减少页数后重试');
   return t.slice(start,end+7);
 }
-export async function generate(llm,{engine,style,brief,plan,shouldContinue=()=>true}){
-  const system=await enginePrompt(engine,style);
+export async function generate(llm,{engine,style,brief,plan,shouldContinue=()=>true,checkpoint=null,onCheckpoint=()=>{}}){
+  const system=await enginePrompt(engine,style)+'\n正文须留在画布内，底部预留至少 80px 给页脚。检查每个容器的内容高度，避免文字和图表互相遮挡。';
   // Provider output limits vary. Keep a single visual direction across small
   // batches and preserve the original free-form HTML for each slide.
   const output=document.createElement('template');
   let sharedCSS='',baseCSS='',repairs=0;
+  let next=0;
+  if(checkpoint && Number.isInteger(checkpoint.next) && checkpoint.next>0 && checkpoint.next<=plan.slides.length){
+    output.innerHTML=checkpoint.markup;
+    sharedCSS=checkpoint.sharedCSS||'';baseCSS=checkpoint.baseCSS||'';
+    repairs=checkpoint.repairs||0;next=checkpoint.next;
+  }
   async function batch(start,end){
     if(!shouldContinue()) throw new Error('生成已取消');
     const instruction='\n[GENERATE BATCH] 本次只生成指定页。返回完整 HTML 文档，所有页面根节点必须带指定 data-slide-id。保持统一的全篇叙事和自由构图。首批定义全局视觉规范和 CSS，后续复用给定 CSS，新增规则必须限定在本批页面 ID 内。省略不必要的重复代码，保留精细图形和排版。不要使用脚本。';
@@ -63,7 +70,11 @@ export async function generate(llm,{engine,style,brief,plan,shouldContinue=()=>t
       if(end-start>1 && /截断/.test(e.message)){const mid=start+Math.ceil((end-start)/2);await batch(start,mid);await batch(mid,end);return;}
       throw e;
     }
-    const html=extractHTML(raw);
+    let html;
+    try{html=extractHTML(raw);}catch(e){
+      if(end-start>1){const mid=start+Math.ceil((end-start)/2);await batch(start,mid);await batch(mid,end);return;}
+      throw e;
+    }
     const part=document.createElement('template');part.innerHTML=html;
     let pages=[...part.content.querySelectorAll('[data-slide-id]')];
     if(!pages.length)pages=[...part.content.querySelectorAll('section.slide, .slide, section')].filter((p,_,a)=>!a.some(q=>q!==p&&q.contains(p)));
@@ -89,10 +100,13 @@ export async function generate(llm,{engine,style,brief,plan,shouldContinue=()=>t
       ].filter(c=>/^s\d+-[a-z][\w-]*$/i.test(c) && !cssText.includes('.'+c));
     if(missing.length && repairs<2 && shouldContinue()){
       repairs++;
-      const fix=await llm.complete(msg('[STYLE REPAIR] 为给定页面中缺少定义的 CSS 类补全样式。保持原视觉设计、固定画布、文字可读和元素位置。仅输出 <style> 内的 CSS，禁止脚本。',JSON.stringify({missing,sections:pages.map(p=>p.outerHTML).join('\n').slice(0,20000),reference:sharedCSS.slice(0,10000)})),2048);
-      const match=fix.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
-      if(match)cssText+='\n'+match[1];
+      try{
+        const fix=await llm.complete(msg('[STYLE REPAIR] 为给定页面中缺少定义的 CSS 类补全样式。保持原视觉设计、固定画布、文字可读和元素位置。仅输出 <style> 内的 CSS，禁止脚本。',JSON.stringify({missing,sections:pages.map(p=>p.outerHTML).join('\n').slice(0,20000),reference:sharedCSS.slice(0,10000)})),2048);
+        const match=fix.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
+        if(match)cssText+='\n'+match[1];
+      }catch(e){console.warn('Optional style repair failed',e.message);}
     }
+    if(!shouldContinue())throw new Error('生成已取消');
     styles.forEach(s=>s.remove());
     part.content.querySelectorAll('meta,title,link').forEach(s=>s.remove());
     const scope=document.createElement('style');
@@ -101,8 +115,10 @@ export async function generate(llm,{engine,style,brief,plan,shouldContinue=()=>t
     const wrapper=document.createElement('div');wrapper.className='deck-batch';wrapper.dataset.deckBatch=String(start);
     wrapper.append(part.content);
     output.content.append(scope,wrapper);
+    next=end;
+    onCheckpoint({next,markup:output.innerHTML,sharedCSS,baseCSS,repairs});
   }
-  for(let i=0;i<plan.slides.length;i+=3)await batch(i,Math.min(i+3,plan.slides.length));
+  while(next<plan.slides.length)await batch(next,Math.min(next+3,plan.slides.length));
   return '<!doctype html><html><head><meta charset="utf-8"></head><body>'+output.innerHTML+'</body></html>';
 }
 export async function revise(llm,{engine,style,html,pageId,instruction,issues=[],appearance}){
@@ -111,7 +127,7 @@ export async function revise(llm,{engine,style,html,pageId,instruction,issues=[]
   if(!target)throw new Error('无法定位当前页');
   const sharedCSS=[...t.content.querySelectorAll('style')].map(s=>s.textContent).join('\n').slice(0,24000);
   const system=await enginePrompt(engine,style);
-  const raw=await llm.complete(msg(system+'\n[REVISE] 只重做指定页，输出完整 HTML 文档，内含一个带指定 id 和 data-slide-id 的 section 和该页全部 CSS。保留原有背景色、文字色、尺寸和视觉风格，除非用户明确要求更改。确保所有使用的类都有定义，保留事实和精细图形。无需输出其他页。',JSON.stringify({pageId,instruction,issues,appearance,section:target.outerHTML,sharedCSS})),6144);
+  const raw=await llm.complete(msg(system+'\n[REVISE] 只重做指定页，输出完整 HTML 文档，内含一个带指定 id 和 data-slide-id 的 section 和该页全部 CSS。保留原有背景色、文字色、尺寸和视觉风格，除非用户明确要求更改。确保所有使用的类都有定义，保留事实和精细图形。正文须留在画布内，底部预留至少 80px 给页脚，避免文字和图表互相遮挡。无需输出其他页。',JSON.stringify({pageId,instruction,issues,appearance,section:target.outerHTML,sharedCSS})),6144);
   const p=document.createElement('template');p.innerHTML=extractHTML(raw);
   const replacement=p.content.querySelector('[data-slide-id]');
   if(!replacement || replacement.getAttribute('data-slide-id')!==pageId)throw new Error('修改结果页码无效');

@@ -19,7 +19,7 @@ npm run build
 
 - 专业模式复用 Open Design 的 canvas、Swiss、editorial 和内置归藏规范。默认优先展示规范示意，可手动选择。
 - 创意模式保留 Frontend Slides 的需求探索、风格索引、候选预览、选定设计规范及独立 HTML 创作流程。用户也可直接指定风格。
-- 智能推荐与大纲合并调用，手动选择优先。生成按最多三页分批，复用视觉方向和 CSS，各批样式隔离。遇输出截断时缩小批次。有限次数补充缺失样式。单页修改保留其余页面。
+- 智能推荐与大纲合并调用，手动选择优先。生成按最多三页分批，复用视觉方向和 CSS，各批样式隔离。遇输出截断时缩小批次。有限次数补充缺失样式。失败后可在当前会话继续生成，已完成的批次不重复调用。单页修改保留其余页面。
 - 两条流程共享安全播放器、版本存储和 HTML 导出。模型可自由生成 HTML、CSS 和 SVG。应用移除脚本、事件、外部引用等活动内容，只运行自有播放逻辑。自由编排与原生脚本动画的支持范围见下文。
 
 ## Anna 平台
@@ -52,6 +52,8 @@ npm test
 node tests/e2e.mjs
 node tests/security.mjs
 node tests/formats.mjs
+node tests/checkpoint.mjs
+node tests/quality.mjs
 ~~~
 
 浏览器测试需要运行 Vite 于 127.0.0.1:5179，并安装 Edge 或通过 BROWSER_PATH 指定 Chromium。真实调用须显式设置 RUN_REAL_ANNA=1，测试脚本默认拒绝计费调用。详见 docs/validation.md。examples/ 含两份真实生成后经本地播放器规范化的 HTML，可离线打开，用左右键翻页。PDF 和图片型 PPTX 在浏览器内逐页截图生成。PPTX 内的文字和图形以整页图片保存。

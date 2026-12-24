@@ -1,4 +1,5 @@
 import './style.css';
+import './quality.css';
 import {AnnaTransport,connectAnna,Store} from './platform.js';
 import {MockTransport,mockDeck} from './mock.js';
 import {outline,styleChoices,previewStyles,generate,revise} from './engines.js';
@@ -9,6 +10,7 @@ const app=document.querySelector('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const state={view:'home',brief:{text:'',pages:8,language:'中文',mode:'auto',audience:'',attachment:''},plan:null,styles:[],style:null,deck:null,page:0,busy:'',error:'',notice:'',connected:false,local:true};
 let transport,repo,players=[],mainPlayer,run=0;
+function generationKey(){return JSON.stringify([state.plan?.engine,state.style,state.brief,state.plan]);}
 const icon=(name)=>({spark:'✦',arrow:'→',back:'←',plus:'＋',download:'↓',play:'▶',check:'✓',folder:'▤'}[name]||name);
 function destroy(){players.forEach(p=>p.destroy());players=[];mainPlayer=null;}
 function mount(el,html,cb){const p=new Player(el,html,cb);players.push(p);return p;}
@@ -53,12 +55,20 @@ function render(){
  } else if(state.view==='styles'){
   shell(steps(2)+'<section class="panel wide"><span class="eyebrow">03 / ART DIRECTION</span><h2>选择视觉风格</h2><p class="muted">预览使用当前大纲的真实标题和内容。</p><div class="stylegrid">'+state.styles.map((s,i)=>'<button class="stylecard '+(state.style===s.id?'chosen':'')+'" data-style="'+i+'"><div class="previewhost" id="preview'+i+'"></div><strong>'+esc(s.label)+'</strong><small>'+(state.style===s.id?'已选择':'选择此风格')+'</small></button>').join('')+'</div><div class="actions">'+button('返回大纲','outlineBack','secondary')+button('生成完整演示 →','generate','primary',state.style?'':'disabled')+'</div></section>');
   state.styles.forEach((s,i)=>{if(s.html)mount(document.querySelector('#preview'+i),s.html);else document.querySelector('#preview'+i).textContent='风格规范 · '+s.label;});
+  if(state.checkpoint?.key===generationKey()){
+    document.querySelector('[data-action="generate"]').textContent='继续生成 · 已完成 '+state.checkpoint.data.next+' 页 →';
+  }
  } else if(state.view==='editor'){
   const d=state.deck;
   shell(steps(3)+'<section class="panel wide editor"><div class="sectionhead"><div><span class="eyebrow">04 / PRESENTATION</span><h2>'+esc(d.plan.title)+'</h2></div><span class="tag">'+(d.engine==='professional'?'专业模式':'创意模式')+'</span></div><div id="stage" class="stagehost"></div><div class="playbar">'+button('←','prev','secondary')+'<span id="counter"></span>'+button('→','next','secondary')+'<span class="spacer"></span>'+button('▶ 演示','present','secondary')+button('↓ HTML','download','secondary')+button('保存','save','secondary')+'</div><div id="qa" class="qa"></div><label for="instruction">修改当前页</label><div class="revise"><input id="instruction" placeholder="例如，减少文字，突出关键数字"><button class="primary" data-action="revise">AI 修改</button></div><div class="actions">'+button('新建作品','home','secondary')+button('我的作品','history','secondary')+'</div></section>');
   mainPlayer=mount(document.querySelector('#stage'),d.html,(i,n)=>{state.page=i;document.querySelector('#counter').textContent=(i+1)+' / '+n;});mainPlayer.go(state.page);
   document.querySelector('[data-action="download"]').insertAdjacentHTML('afterend',button('↓ PDF','pdf','secondary')+button('↓ PPTX · 图片','pptx','secondary'));
   showQA();
+  const qa=document.querySelector('#qa');
+  qa.insertAdjacentHTML('afterend','<div class="quality-panel">'+button('检查全篇排版','quality','secondary')+
+    (state.quality?.html===d.html ? '<div class="quality-results">'+
+      (state.quality.results.some(r=>r.issues.length) ? state.quality.results.filter(r=>r.issues.length).map(r=>
+        '<p>'+button('第 '+(r.page+1)+' 页','qualityJump','secondary','data-i="'+r.page+'"')+' '+esc(r.issues.join('，'))+'</p>').join('') : '未发现明显问题。请人工核对视觉与事实。')+'</div>' : '')+'</div>');
   const calls=transport.calls||[], known=calls.filter(c=>Number.isFinite(c.quota));
   const details=document.createElement('details');details.className='usage';
   const summary=document.createElement('summary');summary.textContent='本次会话用量 · '+calls.length+' 次调用'+(known.length?' · '+known.reduce((s,c)=>s+c.quota,0).toFixed(2)+' CU':' · 额度未返回');
@@ -112,12 +122,29 @@ async function action(a,el){
   return ()=>{state.styles=styles;state.style=null;state.view='styles';};
  });
  if(a==='generate'&&state.style)return task('生成完整 HTML 演示',async()=>{
-  const generation=run;
-  const html=await generate(transport,{engine:state.plan.engine,style:state.style,brief:state.brief,plan:state.plan,shouldContinue:()=>run===generation});
-  return async()=>{state.deck={id:crypto.randomUUID(),engine:state.plan.engine,style:state.style,plan:structuredClone(state.plan),brief:structuredClone(state.brief),html};state.page=0;state.view='editor';try{await persist();}catch(e){state.error='自动保存失败 · '+e.message;}};
+  const generation=run,key=generationKey();
+  const html=await generate(transport,{engine:state.plan.engine,style:state.style,brief:state.brief,plan:state.plan,
+    shouldContinue:()=>run===generation,
+    checkpoint:state.checkpoint?.key===key?state.checkpoint.data:null,
+    onCheckpoint:data=>{
+      if(run!==generation)return;
+      state.checkpoint={key,data};
+      const label=document.querySelector('.busybox strong');if(label)label.textContent='生成演示 · '+data.next+' / '+state.plan.slides.length+' 页';
+    }
+  });
+  return async()=>{state.checkpoint=null;state.deck={id:crypto.randomUUID(),engine:state.plan.engine,style:state.style,plan:structuredClone(state.plan),brief:structuredClone(state.brief),html};state.page=0;state.view='editor';try{await persist();}catch(e){state.error='自动保存失败 · '+e.message;}};
  });
  if(a==='open')return task('打开作品',async()=>{const d=await repo.load(el.dataset.id);return ()=>{state.deck=d;state.page=0;state.view='editor';};});
  if(a==='prev'||a==='next'){mainPlayer?.go(state.page+(a==='next'?1:-1));showQA();return;}
+ if(a==='quality'){
+  const html=state.deck.html;
+  return task('检查全篇排版 · 本地运行',async()=>{
+   const token=run,{inspectDeck}=await import('./quality.js');
+   const results=await inspectDeck(html,()=>run===token);
+   return ()=>{state.quality={html,results};state.notice='排版检查完成，未调用模型。';};
+  });
+ }
+ if(a==='qualityJump'){mainPlayer?.go(+el.dataset.i);showQA();return;}
  if(a==='undo'&&state.deck?.previousHTML){
   const d=state.deck;d.html=d.previousHTML;delete d.previousHTML;state.notice='已恢复修改前版本';
   return task('保存恢复版本',async()=>{await repo.save(d);return ()=>{state.notice='已恢复修改前版本';};});
@@ -140,7 +167,9 @@ async function action(a,el){
  if(a==='save')return task('保存作品',async()=>{await persist();return ()=>{};});
  if(a==='revise'){
   const instruction=document.querySelector('#instruction').value.trim();if(!instruction)return;
-  const d=state.deck,pageId='slide-'+(state.page+1),issues=mainPlayer.inspect();
+  const d=state.deck,pageId='slide-'+(state.page+1);
+  const checked=state.quality?.html===d.html?state.quality.results[state.page]?.issues||[]:[];
+  const issues=[...new Set([...mainPlayer.inspect(),...checked])];
   const page=mainPlayer.pages[state.page];let background='';
   for(let e=page;e && e!==mainPlayer.stage;e=e.parentElement){
     const c=getComputedStyle(e);if(c.backgroundColor!=='rgba(0, 0, 0, 0)' && c.backgroundColor!=='transparent'){background=c.backgroundColor;break;}
