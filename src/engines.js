@@ -49,7 +49,7 @@ export async function previewStyles(llm,engine,choices,brief,plan){
     return {...c,html:'<!doctype html><html><head>'+styles+'</head><body>'+section.outerHTML+'</body></html>'};
   });
 }
-const contract='生成完整独立 HTML 演示文档，包含内联 CSS 和 SVG。自由构图，每页使用 data-slide-id="slide-N" 标识以便编辑，可自行决定所有视觉布局、图表和动画。画布 1920×1080，整体缩放。确保中文字体回退、足够留白、可读字号、内容完整、无重叠。禁止占位图、虚构数据和外部网络依赖。用原生图形、图表、排版或用户已提供的资源。脚本可省略，播放由宿主管理。输出从 <!doctype html> 到 </html> 的正文，勿输出解释。';
+const contract='生成完整独立 HTML 演示文档，包含内联 CSS 和 SVG。自由构图，每页使用 data-slide-id="slide-N" 标识以便编辑，可自行决定所有视觉布局、图表和动画。画布固定 1920×1080，使用 px 坐标，不使用 vw/vh、外层缩放或视口裁切。宿主负责缩放。正文建议至少 32px，辅助文字至少 22px。文字与实际背景保持高对比度，深色背景使用明亮文字，避免半透明正文和模糊效果。标题行高至少 1.14，确保中文字体回退、足够留白、内容完整、无重叠。禁止占位图、虚构数据和外部网络依赖。用原生图形、图表、排版或用户已提供的资源。脚本可省略，播放由宿主管理。输出从 <!doctype html> 到 </html> 的正文，勿输出解释。';
 export async function enginePrompt(engine,style){
   if(engine==='professional'){
     const s=await getProfessional(style||'canvas');

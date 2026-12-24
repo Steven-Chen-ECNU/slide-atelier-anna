@@ -14,6 +14,7 @@ export function cleanCSS(input,context='stylesheet'){
       });
       return bad || css.generate(value).includes('\\');
     };
+    let scopeDepth=0;
     css.walk(ast,{enter(n,item,list){
       if(n.type==='Raw' && list){list.remove(item);return this.skip;}
       if(n.type==='Atrule' && n.name.toLowerCase()==='scope' &&
@@ -21,6 +22,22 @@ export function cleanCSS(input,context='stylesheet'){
         list.remove(item);return this.skip;
       }
       if(n.type==='Atrule' && (!allowedAt.has(n.name.toLowerCase()) || n.name.includes('\\')) && list){list.remove(item);return this.skip;}
+      if(n.type==='Atrule' && n.name.toLowerCase()==='scope')scopeDepth++;
+      if(n.type==='Rule'){
+        // A generated document's root is the batch's scope root. Preserve
+        // root custom properties inside @scope so descendants can resolve var().
+        const rootSelector=scopeDepth?':scope':'.deck-document';
+        css.walk(n.prelude,{enter(s,i,l){
+          if(!l)return;
+          const root=(s.type==='TypeSelector' && /^(html|body)$/i.test(s.name)) ||
+            (s.type==='PseudoClassSelector' && s.name.toLowerCase()==='root') ||
+            (scopeDepth && s.type==='ClassSelector' && s.name==='deck-document');
+          if(root)l.replace(i,l.createItem(css.parse(rootSelector,{context:'selector'}).children.first));
+        }});
+        const selector=css.generate(n.prelude).replace(/:scope\s+:scope\b/g,':scope')
+          .replace(/\.deck-document\s+\.deck-document\b/g,'.deck-document');
+        n.prelude=css.parse(selector,{context:'selectorList'});
+      }
       if(n.type==='Rule' && /:host|::slotted|\\/i.test(css.generate(n.prelude)) && list){list.remove(item);return this.skip;}
       if(n.type==='Declaration'){
         if(/^(behavior|-moz-binding)$/i.test(n.property) || n.property.includes('\\') || unsafeValue(n.value)){
@@ -28,13 +45,8 @@ export function cleanCSS(input,context='stylesheet'){
         }
         if(n.property.toLowerCase()==='position' && css.generate(n.value).toLowerCase()==='fixed') n.value=css.parse('absolute',{context:'value'});
       }
-    }});
-    let out=css.generate(ast);
-    if(context==='stylesheet'){
-      // Translate document-root selectors into the isolated document wrapper.
-      out=out.replace(/(^|[{},])\s*(?:html|body|:root)(?=[\s.#:{>,]|$)/g,'$1 .deck-document');
-    }
-    return out;
+    },leave(n){if(n.type==='Atrule' && n.name.toLowerCase()==='scope')scopeDepth--;}});
+    return css.generate(ast);
   } catch {return '';}
 }
 export function sanitizeDeck(html){
@@ -72,10 +84,95 @@ export function sanitizeDeck(html){
 }
 function normalizeCanvas(page,stop){
   for(let el=page?.parentElement;el && el!==stop;el=el.parentElement){
-    const c=getComputedStyle(el);
-    if(el.offsetWidth>=1800 && el.offsetWidth<=2000 && el.offsetHeight>=1000 && el.offsetHeight<=1120 && c.transform!=='none'){
-      for(const [k,v] of Object.entries({transform:'none',left:'0',top:'0',margin:'0',position:'relative'}))el.style.setProperty(k,v,'important');
+    const viewport=el.matches('.deck,.stage,.deck-viewport,.deck-stage,.slides,.slides-container,.slides-wrapper,.slide-container,#stage,#deck,#presentation');
+    if(viewport){
+      // Upstream decks often size their viewport with vw/vh and use a
+      // JavaScript resize handler. The player supplies its own scaling.
+      for(const [k,v] of Object.entries({width:'1920px',height:'1080px',transform:'none',left:'0',top:'0',margin:'0',padding:'0',position:'relative','box-sizing':'border-box',display:'block'}))
+        el.style.setProperty(k,v,'important');
     }
+  }
+  // Some generated timelines position the upper labels relative to a
+  // zero-height node at the timeline origin, while the axis sits lower.
+  // Anchor these labels and dots to the actual axis.
+  for(const node of page?.querySelectorAll('.tl-node.top')||[]){
+    const timeline=node.closest('.timeline'),axis=timeline?.querySelector('.tl-axis');
+    const dot=node.querySelector('.tl-dot');
+    if(!axis||!dot||node.offsetHeight>2||parseFloat(getComputedStyle(dot).top)<20)continue;
+    const axisTop=parseFloat(getComputedStyle(axis).top);
+    if(!Number.isFinite(axisTop)||axisTop<20)continue;
+    const put=(el,values)=>{if(el)for(const [k,v] of Object.entries(values))el.style.setProperty(k,v,'important');};
+    put(node,{top:axisTop+'px',bottom:'auto'});
+    put(dot,{top:'-6px',bottom:'auto',margin:'0'});
+    put(node.querySelector('.tl-stem'),{top:'auto',bottom:'0',height:'12px'});
+    put(node.querySelector('.tl-sub'),{top:'auto',bottom:'12px'});
+    put(node.querySelector('.tl-name'),{top:'auto',bottom:'42px'});
+    put(node.querySelector('.tl-label'),{top:'auto',bottom:'78px'});
+  }
+}
+
+// Model palettes sometimes use translucent text or a low-contrast accent.
+// Adjust text against its actual painted ancestor backgrounds after layout.
+// This function is also included in the standalone HTML player.
+function ensureReadable(page){
+  const parse=s=>{
+    const m=s?.match(/^rgba?\(([^)]+)\)/i);
+    if(!m)return null;
+    const v=m[1].split(/[, /]+/).filter(Boolean).map(Number);
+    return v.length>=3&&v.every(Number.isFinite)?[v[0],v[1],v[2],v[3]??1]:null;
+  };
+  const over=(a,b)=>{const t=a[3]??1;return [0,1,2].map(i=>a[i]*t+b[i]*(1-t)).concat(1);};
+  const luminance=c=>c.slice(0,3).map(v=>{v=Math.max(0,Math.min(255,v))/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;})
+    .reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+  const contrast=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+  const background=el=>{
+    let layers=[];
+    for(let p=el;p;p=p.parentElement){
+      const c=getComputedStyle(p),bg=parse(c.backgroundColor);
+      const gradient=c.backgroundImage.includes('gradient(')
+        ? [...c.backgroundImage.matchAll(/rgba?\([^)]+\)/g)].map(m=>parse(m[0])).find(v=>v&&v[3]>=.9)
+        : null;
+      const paint=gradient||bg;
+      if(paint&&paint[3]>0){layers.push(paint);if(paint[3]>=.99)break;}
+    }
+    return layers.reverse().reduce((b,a)=>over(a,b),[16,19,26,1]);
+  };
+  for(const el of [page,...page.querySelectorAll('*')]){
+    if(el.closest('svg,style,script,[aria-hidden="true"],[hidden]') ||
+      /watermark|big-no|bg-text/i.test(el.className?.toString()||''))continue;
+    if(![...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;
+    const c=getComputedStyle(el);
+    if(c.display==='none'||c.visibility==='hidden'||!el.getClientRects().length)continue;
+    const size=parseFloat(c.fontSize);
+    const label=/kicker|label|eyebrow|chrome|meta|folio|caption|pin|tag|mono|index/i.test(el.className?.toString()||'');
+    const minimum=label?18:24;
+    // Keep small annotations in diagrams and code from expanding into
+    // neighboring elements. Large type changes can break fixed layouts.
+    if(size>0 && size<minimum && !el.closest('pre,code,table')) 
+      el.style.setProperty('font-size',Math.min(minimum,size*1.25)+'px','important');
+    const line=parseFloat(c.lineHeight);
+    if(size>=48 && Number.isFinite(line) && line<size*1.12)
+      el.style.setProperty('line-height','1.14','important');
+    // Translucent text containers can defeat an otherwise adequate palette.
+    for(let p=el;p&&p!==page.parentElement;p=p.parentElement){
+      const pc=getComputedStyle(p);
+      if(Number(pc.opacity)>0 && Number(pc.opacity)<.9)p.style.setProperty('opacity','1','important');
+      if(/blur\(/i.test(pc.filter))p.style.setProperty('filter','none','important');
+    }
+    const bg=background(el),fg=parse(c.color);
+    if(!fg)continue;
+    const painted=over(fg,bg);
+    if(contrast(painted,bg)>=7 && fg[3]>=.99)continue;
+    const white=[255,255,255,1],black=[12,15,20,1];
+    const target=contrast(white,bg)>contrast(black,bg)?white:black;
+    let lo=0,hi=1;
+    for(let i=0;i<12;i++){
+      const m=(lo+hi)/2,mix=[0,1,2].map(j=>painted[j]*(1-m)+target[j]*m).concat(1);
+      if(contrast(mix,bg)>=7)hi=m;else lo=m;
+    }
+    const rgb=[0,1,2].map(j=>Math.round(painted[j]*(1-hi)+target[j]*hi));
+    el.style.setProperty('color','rgb('+rgb.join(',')+')','important');
+    if(c.webkitTextFillColor==='rgba(0, 0, 0, 0)')el.style.setProperty('-webkit-text-fill-color','currentColor','important');
   }
 }
 export class Player {
@@ -98,7 +195,7 @@ export class Player {
   resize(){const w=this.host.clientWidth,h=this.host.clientHeight;const scale=Math.min(w/1920,h/1080)||1;this.scale=scale;this.stage.style.transform='scale('+scale+')';this.stage.style.left=(w-1920*scale)/2+'px';this.stage.style.top=(h-1080*scale)/2+'px';}
   go(i){this.index=Math.max(0,Math.min(this.count-1,i));this.pages.forEach((p,j)=>{p.toggleAttribute('data-player-hidden',j!==this.index);p.classList.toggle('active',j===this.index);p.classList.toggle('visible',j===this.index);});
     this.root.querySelectorAll('[data-deck-batch]').forEach(b=>b.toggleAttribute('data-batch-hidden',!b.contains(this.pages[this.index])));
-    normalizeCanvas(this.pages[this.index],this.stage);this.onChange(this.index,this.count);}
+    normalizeCanvas(this.pages[this.index],this.stage);ensureReadable(this.pages[this.index]);this.onChange(this.index,this.count);}
   inspect(){
     const page=this.pages[this.index];if(!page)return [];
     const bounds=this.stage.getBoundingClientRect(), issues=[];
@@ -131,6 +228,6 @@ export function exportHTML(html){
   const {styles,wrapper}=sanitizeDeck(html);
   // Only our fixed playback script is included in the downloadable document.
   wrapper.querySelectorAll('[data-player-page]').forEach((p,i)=>{p.toggleAttribute('data-player-hidden',i!==0);p.classList.toggle('active',i===0);p.classList.toggle('visible',i===0);});
-  const script=normalizeCanvas.toString()+";const pages=[...document.querySelectorAll('[data-player-page]')];normalizeCanvas(pages[0],document.querySelector('.atelier-export-stage'));let i=0;function show(n){i=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,j)=>{p.toggleAttribute('data-player-hidden',j!==i);p.classList.toggle('active',j===i);p.classList.toggle('visible',j===i)});document.querySelectorAll('[data-deck-batch]').forEach(b=>b.toggleAttribute('data-batch-hidden',!b.contains(pages[i])));normalizeCanvas(pages[i],document.querySelector('.atelier-export-stage'));resize()}function resize(){const s=Math.min(innerWidth/1920,innerHeight/1080);document.querySelector('.atelier-export-stage').style.transform='translate(-50%,-50%) scale('+s+')'}addEventListener('resize',resize);addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(i+1);if(e.key==='ArrowLeft')show(i-1)});document.addEventListener('click',()=>show(i+1));show(0);";
+  const script=normalizeCanvas.toString()+";"+ensureReadable.toString()+";const pages=[...document.querySelectorAll('[data-player-page]')];let i=0;function show(n){i=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,j)=>{p.toggleAttribute('data-player-hidden',j!==i);p.classList.toggle('active',j===i);p.classList.toggle('visible',j===i)});document.querySelectorAll('[data-deck-batch]').forEach(b=>b.toggleAttribute('data-batch-hidden',!b.contains(pages[i])));normalizeCanvas(pages[i],document.querySelector('.atelier-export-stage'));ensureReadable(pages[i]);resize()}function resize(){const s=Math.min(innerWidth/1920,innerHeight/1080);document.querySelector('.atelier-export-stage').style.transform='translate(-50%,-50%) scale('+s+')'}addEventListener('resize',resize);addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(i+1);if(e.key==='ArrowLeft')show(i-1)});document.addEventListener('click',()=>show(i+1));show(0);";
   return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#10131a;overflow:hidden}.atelier-export-stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden}.deck-document,.deck-batch{position:relative;width:1920px;height:1080px;overflow:hidden}[data-player-hidden],[data-batch-hidden]{display:none!important}'+styles+'</style></head><body><div class="atelier-export-stage">'+wrapper.outerHTML+'</div><script>'+script+'</script></body></html>';
 }
