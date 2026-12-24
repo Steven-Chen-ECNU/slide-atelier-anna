@@ -7,7 +7,7 @@ export async function outline(llm,brief,mode='auto'){
   const prompt='[OUTLINE] 你是演示策划。'+routeRules+' 手动模式优先。返回 JSON 对象 {"engine":"professional|creative","reason":"中文理由","title":"标题","slides":[{"title":"页标题","points":["事实或论点"],"visual":"视觉建议"}]}。忠实使用提供的信息，缺数据标记未知。指定页数必须满足。';
   const r=parseJSON(await llm.complete(msg(prompt,JSON.stringify({brief,mode})),4096));
   if(!Array.isArray(r.slides)||!r.slides.length||r.slides.length>40) throw new Error('大纲页数无效');
-  if(r.slides.length!==Number(brief.pages)) throw new Error('大纲页数与要求不符，请重新生成或手动编排');
+  if(r.slides.length!==Number(brief.pages)) throw new Error('大纲页数与要求不符，请重新生成');
   if(r.slides.some(s=>!s || typeof s.title!=='string')) throw new Error('大纲页面格式无效');
   return {title:String(r.title||'演示文稿'),engine:ENGINES.includes(mode)?mode:ENGINES.includes(r.engine)?r.engine:'professional',reason:String(r.reason||'默认专业模式'),slides:r.slides.map((s,i)=>({...s,id:'slide-'+(i+1),points:Array.isArray(s.points)?s.points.map(String):[]}))};
 }

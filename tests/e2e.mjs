@@ -6,17 +6,25 @@ const errors=[];page.on('pageerror',e=>errors.push(e.message));
 try{
  for(const mode of ['professional','creative']){
   await page.goto(process.env.TEST_URL||'http://127.0.0.1:5179');
+  assert.equal(await page.locator('button').count(),1);
+  await page.locator('[data-action="start"]').click();
+  assert.equal(await page.locator('.journey [aria-current="step"]').innerText(),'1\n需求输入\n描述主题与设置');
+  assert.equal(await page.locator('#import-html,[data-action="manual"],[data-action="manualStyles"]').count(),0);
   await page.locator('#brief').fill('AI Agent 工作原理，面向计算机本科生，包含架构和流程');
   await page.locator('#pages').fill('4');
   await page.locator('[data-mode="'+mode+'"]').click();
   await page.locator('[data-action="outline"]').click();
   await page.locator('#title').waitFor();
+  assert.equal(await page.locator('.journey [aria-current="step"] strong').innerText(),'编辑大纲');
+  assert.equal(await page.getByText('指定风格',{exact:true}).count(),0);
   assert.equal(await page.locator('.outline-row').count(),4);
   await page.locator('[data-action="styles"]').click();
   await page.locator('[data-style]').first().waitFor({timeout:60000});
+  assert.equal(await page.locator('.journey [aria-current="step"] strong').innerText(),'选择风格');
   await page.locator('[data-style]').first().click();
   await page.locator('[data-action="generate"]').click();
   await page.locator('#stage').waitFor({timeout:60000});
+  assert.equal(await page.locator('.journey [aria-current="step"] strong').innerText(),'生成与预览');
   assert.match(await page.locator('#counter').innerText(),/1 \/ 4/);
   await page.locator('[data-action="next"]').click();
   assert.match(await page.locator('#counter').innerText(),/2 \/ 4/);

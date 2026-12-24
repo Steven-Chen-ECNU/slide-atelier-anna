@@ -1,54 +1,47 @@
 import './style.css';
 import './quality.css';
+import './journey.css';
+import {welcome} from './welcome.js';
 import {AnnaTransport,connectAnna,Store} from './platform.js';
-import {MockTransport,mockDeck} from './mock.js';
+import {MockTransport} from './mock.js';
 import {outline,styleChoices,previewStyles,generate,revise} from './engines.js';
-import {Player,exportHTML,sanitizeDeck} from './player.js';
+import {Player,exportHTML} from './player.js';
 import {Repository} from './repository.js';
-import {professional,getFrontIndex} from './resources.js';
 const app=document.querySelector('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const state={view:'home',brief:{text:'',pages:8,language:'中文',mode:'auto',audience:'',attachment:''},plan:null,styles:[],style:null,deck:null,page:0,busy:'',error:'',notice:'',connected:false,local:true};
+const newBrief=()=>({text:'',pages:8,language:'中文',mode:'auto',audience:'',attachment:''});
+const state={view:'welcome',brief:newBrief(),plan:null,styles:[],style:null,deck:null,page:0,busy:'',error:'',notice:'',connected:false,local:true};
 let transport,repo,players=[],mainPlayer,run=0;
+let lastView='';
 function generationKey(){return JSON.stringify([state.plan?.engine,state.style,state.brief,state.plan]);}
 const icon=(name)=>({spark:'✦',arrow:'→',back:'←',plus:'＋',download:'↓',play:'▶',check:'✓',folder:'▤'}[name]||name);
 function destroy(){players.forEach(p=>p.destroy());players=[];mainPlayer=null;}
 function mount(el,html,cb){const p=new Player(el,html,cb);players.push(p);return p;}
 function button(label,action,cls='primary',extra=''){return '<button class="'+cls+'" data-action="'+action+'" '+extra+'>'+label+'</button>';}
-function header(){return '<header class="top"><div class="brand"><span class="mark"><i></i><i></i><i></i></span><span>Slide Atelier<small>AI PRESENTATION STUDIO</small></span></div><nav>'+button('工作台','home','nav '+(state.view!=='history'?'selected':''))+button('我的作品','history','nav '+(state.view==='history'?'selected':''))+'</nav><div class="status"><span class="dot"></span>'+ (state.local?'本地演示模式':'Anna 已连接')+'</div></header>';}
+function header(){return '<header class="top"><div class="brand"><span class="mark"><i></i><i></i><i></i></span><span>Slide Atelier<small>AI PRESENTATION STUDIO</small></span></div>'+(state.view==='welcome'?'':'<nav>'+button('工作台','home','nav '+(state.view!=='history'?'selected':''))+button('我的作品','history','nav '+(state.view==='history'?'selected':''))+'</nav>')+'<div class="status"><span class="dot"></span>'+ (state.local?'本地演示模式':'Anna 已连接')+'</div></header>';}
 function shell(content){app.innerHTML=header()+'<main>'+ (state.error?'<div class="alert" role="alert">'+esc(state.error)+'</div>':'')+(state.notice?'<div class="notice" role="status">'+esc(state.notice)+'</div>':'')+content+'</main>'+(state.busy?'<div class="busy" role="status"><div class="busybox"><span class="spinner"></span><strong>'+esc(state.busy)+'</strong><p>正在处理，请稍候。模型调用可能消耗 Anna 额度。</p>'+button('取消等待','cancel','secondary')+'</div></div>':'');}
-function steps(n){return '<div class="steps">'+['需求输入','编辑大纲','选择风格','生成与预览'].map((s,i)=>'<span class="'+(i<=n?'on':'')+'"><b>'+(i<n?'✓':i+1)+'</b>'+s+'</span>').join('')+'</div>';}
+function steps(n){
+ const labels=[['需求输入','描述主题与设置'],['编辑大纲','调整标题与内容'],['选择风格','对比视觉预览'],['生成与预览','修改、播放和导出']];
+ return '<ol class="journey" aria-label="创作流程">'+labels.map(([s,d],i)=>'<li class="'+(i===n?'current':i<n?'done':'upcoming')+'" '+(i===n?'aria-current="step"':'')+'><span class="step-number">'+(i<n?'✓':i+1)+'</span><span class="step-copy"><strong>'+s+'</strong><small>'+d+'</small></span></li>').join('')+'</ol>';
+}
 function render(){
  destroy();
- if(state.view==='home'){
+ if(lastView!==state.view){lastView=state.view;window.scrollTo(0,0);}
+ if(state.view==='welcome'){
+  shell(welcome());
+ } else if(state.view==='home'){
   const b=state.brief;
-  shell('<section class="hero"><div class="eyebrow"><span class="line"></span> PRESENTATION WORKSPACE</div><h1>从想法到精彩演示</h1><p>描述你的主题，选择创作方式。让 AI 帮你规划内容与设计。</p></section>'+steps(0)+
+  shell(steps(0)+
   '<div class="homegrid"><section class="panel inputpanel"><div class="sectionhead"><div><span class="eyebrow">01 / BRIEF</span><h2>你的演示需求</h2></div><span class="tag">新建作品</span></div><label for="brief">主题与内容</label><textarea id="brief" placeholder="例如，制作一份面向管理层的年度经营总结，展示营收趋势、业务进展和下一年计划……">'+esc(b.text)+'</textarea><div class="uploadrow"><label class="upload">＋ 添加参考文本<input type="file" id="attachment" accept=".txt,.md,.csv"></label><span id="filename">'+esc(b.attachmentName||'TXT / Markdown / CSV')+'</span></div>'+
   '<label>生成模式</label><div class="modes">'+[['auto','智能推荐','由 AI 判断场景'],['professional','专业模式','数据与知识表达'],['creative','创意模式','视觉与品牌叙事']].map(([v,t,d])=>'<button class="mode '+(b.mode===v?'chosen':'')+'" data-mode="'+v+'"><strong>'+t+'</strong><small>'+d+'</small></button>').join('')+'</div>'+
-  '<div class="fields"><label>页数<input id="pages" type="number" min="1" max="40" value="'+esc(b.pages)+'"></label><label>语言<select id="lang">'+['中文','English','日本語'].map(l=>'<option '+(l===b.language?'selected':'')+'>'+l+'</option>').join('')+'</select></label></div><div class="actions"><span class="muted">'+(state.local?'离线模拟 · 不消耗额度':'使用 Anna AI · 将消耗额度')+'</span>'+button('手动编排','manual','secondary')+button('生成大纲 '+icon('arrow'),'outline')+'</div></section>'+
+  '<div class="fields"><label>页数<input id="pages" type="number" min="1" max="40" value="'+esc(b.pages)+'"></label><label>语言<select id="lang">'+['中文','English','日本語'].map(l=>'<option '+(l===b.language?'selected':'')+'>'+l+'</option>').join('')+'</select></label></div><div class="actions"><span class="muted">'+(state.local?'离线模拟 · 不消耗额度':'使用 Anna AI · 将消耗额度')+'</span>'+button('生成大纲 '+icon('arrow'),'outline')+'</div></section>'+
   '<aside class="showcase"><div class="showtop"><span>ATELIER / 01</span><span>16:9</span></div><div class="artwork"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div><div class="arttype">Ideas<br>in motion<span>— A presentation studio</span></div></div><div class="showfoot"><strong>两种独立创作引擎</strong><p>专业模式组织复杂信息，创意模式探索视觉风格。每一页均可自由构图。</p></div></aside></div>');
   document.querySelector('#brief').oninput=e=>b.text=e.target.value;
   document.querySelector('#pages').oninput=e=>b.pages=Number(e.target.value);
   document.querySelector('#lang').onchange=e=>b.language=e.target.value;
   document.querySelector('#attachment').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>100000){state.error='参考文本不能超过 100 KB';render();return;}b.attachment=await f.text();b.attachmentName=f.name;document.querySelector('#filename').textContent=f.name;};
-  const row=document.querySelector('.uploadrow');
-  const importer=document.createElement('label');importer.className='upload';importer.textContent='导入 HTML';
-  const input=document.createElement('input');input.type='file';input.accept='.html,.htm';input.id='import-html';importer.append(input);row.append(importer);
-  input.onchange=async e=>{
-    const f=e.target.files[0];if(!f)return;
-    try{
-      if(f.size>10000000)throw new Error('HTML 不能超过 10 MB');
-      const html=await f.text(),deck=sanitizeDeck(html);
-      if(!deck.count)throw new Error('没有找到幻灯片');
-      const engine=b.mode==='creative'?'creative':'professional';
-      const pages=[...deck.wrapper.querySelectorAll('[data-player-page]')];
-      state.deck={id:crypto.randomUUID(),engine,style:engine==='creative'?'biennale-yellow':'canvas',html,brief:{...b},plan:{title:f.name.replace(/\.html?$/i,''),slides:pages.map((p,i)=>({id:'slide-'+(i+1),title:p.querySelector('h1,h2,h3')?.textContent||'第 '+(i+1)+' 页',points:[]}))}};
-      state.page=0;state.view='editor';state.notice='HTML 已导入，请保存以加入作品库。';render();
-    }catch(err){fail(err);}
-  };
  } else if(state.view==='outline'){
   shell(steps(1)+'<section class="panel wide"><div class="sectionhead"><div><span class="eyebrow">02 / OUTLINE</span><h2>编辑演示大纲</h2></div><span class="tag">'+(state.plan.engine==='professional'?'专业模式':'创意模式')+'</span></div><p class="muted">'+esc(state.plan.reason)+'</p><label>作品标题<input id="title" value="'+esc(state.plan.title)+'"></label><div class="outline-list">'+state.plan.slides.map((s,i)=>'<div class="outline-row"><span class="number">'+String(i+1).padStart(2,'0')+'</span><div><input data-title="'+i+'" value="'+esc(s.title)+'"><textarea data-points="'+i+'">'+esc(s.points.join('\n'))+'</textarea></div><div class="rowtools">'+button('↑','up','secondary','data-i="'+i+'"')+button('↓','down','secondary','data-i="'+i+'"')+button('删除','remove','secondary','data-i="'+i+'"')+'</div></div>').join('')+'</div>'+button('＋ 添加页面','add','secondary')+'<div class="actions">'+button('返回','home','secondary')+button('生成风格预览 →','styles')+'</div></section>');
-  document.querySelector('[data-action="styles"]').insertAdjacentHTML('beforebegin',button('指定风格','manualStyles','secondary'));
   document.querySelector('#title').oninput=e=>state.plan.title=e.target.value;
   document.querySelectorAll('[data-title]').forEach(e=>e.oninput=()=>state.plan.slides[+e.dataset.title].title=e.value);
   document.querySelectorAll('[data-points]').forEach(e=>e.oninput=()=>state.plan.slides[+e.dataset.points].points=e.value.split('\n').filter(Boolean));
@@ -60,7 +53,7 @@ function render(){
   }
  } else if(state.view==='editor'){
   const d=state.deck;
-  shell(steps(3)+'<section class="panel wide editor"><div class="sectionhead"><div><span class="eyebrow">04 / PRESENTATION</span><h2>'+esc(d.plan.title)+'</h2></div><span class="tag">'+(d.engine==='professional'?'专业模式':'创意模式')+'</span></div><div id="stage" class="stagehost"></div><div class="playbar">'+button('←','prev','secondary')+'<span id="counter"></span>'+button('→','next','secondary')+'<span class="spacer"></span>'+button('▶ 演示','present','secondary')+button('↓ HTML','download','secondary')+button('保存','save','secondary')+'</div><div id="qa" class="qa"></div><label for="instruction">修改当前页</label><div class="revise"><input id="instruction" placeholder="例如，减少文字，突出关键数字"><button class="primary" data-action="revise">AI 修改</button></div><div class="actions">'+button('新建作品','home','secondary')+button('我的作品','history','secondary')+'</div></section>');
+  shell(steps(3)+'<section class="panel wide editor"><div class="sectionhead"><div><span class="eyebrow">04 / PRESENTATION</span><h2>'+esc(d.plan.title)+'</h2></div><span class="tag">'+(d.engine==='professional'?'专业模式':'创意模式')+'</span></div><div id="stage" class="stagehost"></div><div class="playbar">'+button('←','prev','secondary')+'<span id="counter"></span>'+button('→','next','secondary')+'<span class="spacer"></span>'+button('▶ 演示','present','secondary')+button('↓ HTML','download','secondary')+button('保存','save','secondary')+'</div><div id="qa" class="qa"></div><label for="instruction">修改当前页</label><div class="revise"><input id="instruction" placeholder="例如，减少文字，突出关键数字"><button class="primary" data-action="revise">AI 修改</button></div><div class="actions">'+button('新建作品','new','secondary')+button('我的作品','history','secondary')+'</div></section>');
   mainPlayer=mount(document.querySelector('#stage'),d.html,(i,n)=>{state.page=i;document.querySelector('#counter').textContent=(i+1)+' / '+n;});mainPlayer.go(state.page);
   document.querySelector('[data-action="download"]').insertAdjacentHTML('afterend',button('↓ PDF','pdf','secondary')+button('↓ PPTX · 图片','pptx','secondary'));
   showQA();
@@ -78,7 +71,7 @@ function render(){
     document.querySelector('.playbar').insertAdjacentHTML('beforeend',button('撤销修改','undo','secondary'));
   }
  } else if(state.view==='history'){
-  shell('<section class="panel wide"><span class="eyebrow">LIBRARY</span><h2>我的作品</h2><div id="library">正在加载…</div><div class="actions">'+button('＋ 新建作品','home')+'</div></section>');
+  shell('<section class="panel wide"><span class="eyebrow">LIBRARY</span><h2>我的作品</h2><div id="library">正在加载…</div><div class="actions">'+button('＋ 新建作品','new')+'</div></section>');
   repo.list().then(items=>{if(state.view!=='history')return;document.querySelector('#library').innerHTML=items.length?items.map(d=>'<div class="libraryrow"><div><strong>'+esc(d.plan.title)+'</strong><small>'+esc(new Date(d.updated).toLocaleString())+' · '+esc(d.engine)+'</small></div>'+button('打开','open','secondary','data-id="'+esc(d.id)+'"')+'</div>').join(''):'<p class="muted">还没有保存的作品。</p>';}).catch(fail);
  }
 }
@@ -90,22 +83,14 @@ async function action(a,el){
  state.error='';state.notice='';
  if(a==='cancel'){run++;state.busy='';state.notice='已停止等待。已发出的请求可能仍计入额度。';render();return;}
  if(state.busy)return;
+ if(a==='start'){state.view='home';render();return;}
+ if(a==='new'){state.brief=newBrief();state.plan=null;state.styles=[];state.style=null;state.checkpoint=null;state.view='home';render();return;}
  if(a==='home'||a==='history'){state.view=a;render();return;}
  if(a==='outline'){
   if(!state.brief.text.trim()||state.brief.pages<1||state.brief.pages>40){state.error='请填写需求并设置 1–40 页。';render();return;}
   return task('规划大纲与推荐模式',async()=>{const p=await outline(transport,state.brief,state.brief.mode);return ()=>{state.plan=p;state.view='outline';};});
  }
- if(a==='manual'){
-  if(!state.brief.text.trim()){state.error='请先填写需求。';render();return;}
-  const n=Math.max(1,Math.min(40,state.brief.pages||8));
-  state.plan={title:state.brief.text.split('\n')[0].slice(0,50),engine:state.brief.mode==='creative'?'creative':'professional',reason:'手动编排，可直接编辑各页内容。',slides:Array.from({length:n},(_,i)=>({id:'slide-'+(i+1),title:i===0?'开场':'第 '+(i+1)+' 页',points:[]}))};
-  state.view='outline';render();return;
- }
  if(a==='outlineBack'){state.view='outline';render();return;}
- if(a==='manualStyles')return task('加载风格目录',async()=>{
-  const styles=state.plan.engine==='creative'?(await getFrontIndex()).map(x=>({id:x.slug,label:x.name})):professional;
-  return ()=>{state.styles=styles;state.style=null;state.view='styles';};
- });
  if(['up','down','remove','add'].includes(a)){
   const list=state.plan.slides,i=+el.dataset.i;
   if(a==='add'&&list.length<40)list.push({id:crypto.randomUUID(),title:'新页面',points:[]});
@@ -116,9 +101,7 @@ async function action(a,el){
  }
  if(a==='styles')return task('探索风格并生成预览',async()=>{
   const choices=await styleChoices(transport,state.plan.engine,state.brief,state.plan);
-  const styles=state.plan.engine==='professional'
-   ? choices.map((c,i)=>({...c,html:mockDeck({title:state.plan.title,slides:[state.plan.slides[0]]},'professional','x'.repeat(i))}))
-   : await previewStyles(transport,state.plan.engine,choices,state.brief,state.plan);
+  const styles=await previewStyles(transport,state.plan.engine,choices,state.brief,state.plan);
   return ()=>{state.styles=styles;state.style=null;state.view='styles';};
  });
  if(a==='generate'&&state.style)return task('生成完整 HTML 演示',async()=>{

@@ -10,7 +10,7 @@ const report=[];
 try{
  await page.goto(process.env.ANNA_URL||'http://localhost:5181/');
  const frame=page.frameLocator('iframe[src*="/anna-apps/"]');
- await frame.locator('#brief').waitFor({timeout:60000});
+ await frame.locator('[data-action="start"]').click({timeout:60000});
  const wait=async selector=>{
    const f=page.frames().find(f=>f.url().includes('/anna-apps/'));
    await f.waitForFunction(s=>document.querySelector(s)||document.querySelector('.alert'),selector,{timeout:600000});
@@ -23,14 +23,9 @@ try{
   await frame.locator('#brief').fill(brief);
   await frame.locator('#pages').fill('8');
   await frame.locator('[data-mode="'+mode+'"]').click();
-  await frame.locator('[data-action="'+(process.env.MANUAL_OUTLINE==='1'?'manual':'outline')+'"]').click();
+  await frame.locator('[data-action="outline"]').click();
   await wait('#title');console.log(mode,'outline ready');
-  if(process.env.MANUAL_OUTLINE==='1'){
-   const titles=n===2?['AI Agent 工作原理','语言模型的局限','Agent 基本架构','ReAct 工作原理','工具调用','短期与长期记忆','多 Agent 协作','论文调研案例']:['AURA One','轻至 32g','12 小时续航','1200 万像素','实时翻译','AI 问答','第一视角拍摄','1999 元'];
-   await frame.locator('#title').fill(titles[0]);
-   for(let i=0;i<titles.length;i++)await frame.locator('[data-title="'+i+'"]').fill(titles[i]);
-  }
-  await frame.locator('[data-action="'+(process.env.MANUAL_STYLE==='1'?'manualStyles':'styles')+'"]').click();
+  await frame.locator('[data-action="styles"]').click();
   await wait('[data-style]');console.log(mode,'styles ready');
   if(process.env.STYLE_LABEL)await frame.locator('[data-style]').filter({hasText:process.env.STYLE_LABEL}).first().click();
   else await frame.locator('[data-style]').first().click();

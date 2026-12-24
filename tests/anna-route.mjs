@@ -4,7 +4,7 @@ const b=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/
 const p=await b.newPage();
 try{
  await p.goto('http://localhost:5181/');
- const f=p.frameLocator('iframe[src*="/anna-apps/"]');await f.locator('#brief').waitFor();
+ const f=p.frameLocator('iframe[src*="/anna-apps/"]');await f.locator('[data-action="start"]').click();
  await f.locator('#brief').fill('请制作一份面向计算机本科生的 AI Agent 技术科普，介绍架构、工具调用和记忆。');
  await f.locator('#pages').fill('4');
  await f.locator('[data-action="outline"]').click();
