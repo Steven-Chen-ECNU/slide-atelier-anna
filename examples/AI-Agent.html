@@ -1,0 +1,747 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#10131a;overflow:hidden}.atelier-export-stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden}.deck-document,.deck-batch{position:relative;width:1920px;height:1080px;overflow:hidden}[data-player-hidden],[data-batch-hidden]{display:none!important} .deck-document{margin:0;background:#10131a;overflow:hidden}.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden}.deck-document{position:relative;width:1920px;height:1080px;overflow:hidden}[data-player-hidden]{display:none!important}.deck-document{--bg:#0a0e1a;--ink:#f5f5f7;--accent:#5ac8fa}*{box-sizing:border-box;margin:0;padding:0}.deck-document,.deck-document{height:100%}.deck-document{background:#020306;font-family:"Inter Tight","Noto Sans SC",system-ui,sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center;overflow:hidden}.stage{width:1920px;height:1080px;transform:scale(0.7);transform-origin:center center;position:relative}.slide{position:absolute;inset:0;width:1920px;height:1080px;background:var(--bg);overflow:hidden;padding:96px 128px;display:flex;flex-direction:column}.accent{color:var(--accent)}.mono{font-family:"JetBrains Mono",ui-monospace,monospace}.eyebrow{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:18px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}.rule{height:1px;background:rgba(245,245,247,.16);width:100%}.hair{stroke:rgba(245,245,247,.22);fill:none}.hair-strong{stroke:rgba(245,245,247,.4);fill:none}.accent-stroke{stroke:var(--accent);fill:none}.accent-fill{fill:var(--accent)}.chrome-top,.chrome-bottom{position:absolute;left:128px;right:128px;display:flex;justify-content:space-between;align-items:baseline;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:18px;letter-spacing:.18em;text-transform:uppercase}.chrome-top{top:48px;opacity:.55}.chrome-bottom{bottom:48px;opacity:.45}.t2xs{font-size:18px}.txs{font-size:22px}.tsm{font-size:28px}.tmd{font-size:36px}.tlg{font-size:48px}.txl{font-size:64px}.t2xl{font-size:88px}.t3xl{font-size:120px}.t4xl{font-size:160px}h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.02}p{line-height:1.45}.dim{opacity:.62}.dim2{opacity:.42}#slide-7 .lane{border:1px solid rgba(245,245,247,.16);border-radius:4px;padding:26px 32px;background:rgba(245,245,247,.025);display:flex;flex-direction:column;gap:14px}#slide-7 .lane-tag{font-family:"JetBrains Mono",monospace;font-size:18px;letter-spacing:.18em;text-transform:uppercase;opacity:.55}#slide-7 .lane-name{font-size:36px;font-weight:800;letter-spacing:-.02em}#slide-7 .lane-name .accent{font-weight:700}#slide-7 .lane-desc{font-size:22px;line-height:1.5;opacity:.68}#slide-7 .step{font-family:"JetBrains Mono",monospace;font-size:20px;letter-spacing:.06em;padding:10px 16px;border:1px solid rgba(245,245,247,.18);border-radius:3px;opacity:.8}#slide-7 .step.hot{border-color:var(--accent);color:var(--accent);opacity:1;background:rgba(90,200,250,.08)}#slide-7 .bus{height:1px;background:rgba(245,245,247,.28);width:100%}#slide-7 .bus-label{font-family:"JetBrains Mono",monospace;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);text-align:center}#slide-7 .principle{display:flex;gap:40px;align-items:flex-start;border-top:1px solid rgba(245,245,247,.16);padding-top:28px}#slide-7 .principle .num{font-family:"JetBrains Mono",monospace;font-size:22px;color:var(--accent);letter-spacing:.1em}#slide-7 .principle .txt{font-size:26px;line-height:1.5;opacity:.75;max-width:560px}#slide-8 .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch}#slide-8 .node{border:1px solid rgba(245,245,247,.18);border-radius:4px;padding:28px 26px 26px;background:rgba(245,245,247,.03);display:flex;flex-direction:column;gap:14px;position:relative}#slide-8 .node.final{border-color:var(--accent);background:rgba(90,200,250,.07)}#slide-8 .node .idx{font-family:"JetBrains Mono",monospace;font-size:18px;letter-spacing:.16em;color:var(--accent)}#slide-8 .node .ttl{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15}#slide-8 .node .sub{font-family:"JetBrains Mono",monospace;font-size:18px;opacity:.5;letter-spacing:.08em}#slide-8 .node .desc{font-size:20px;line-height:1.5;opacity:.68}#slide-8 .arrowcell{display:flex;align-items:center;justify-content:center}#slide-8 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}#slide-8 .metric .k{font-family:"JetBrains Mono",monospace;font-size:18px;letter-spacing:.16em;text-transform:uppercase;opacity:.5}#slide-8 .metric .v{font-size:72px;font-weight:800;letter-spacing:-.03em;line-height:1.05;font-family:"Inter Tight","Noto Sans SC",sans-serif}#slide-8 .metric .v .unit{font-size:30px;font-weight:600;opacity:.6;margin-left:8px;letter-spacing:0}#slide-8 .metric .n{font-size:20px;opacity:.6;margin-top:6px}#slide-8 .takeaway{border-left:3px solid var(--accent);padding-left:28px;font-size:30px;line-height:1.45;font-weight:600;letter-spacing:-.01em}.deck-document{--bg:#0a0e1a;--ink:#f5f5f7;--accent:#5ac8fa}*{box-sizing:border-box;margin:0;padding:0}.deck-document,.deck-document{height:100%}.deck-document{background:#020306;font-family:"Inter Tight","Noto Sans SC",system-ui,sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center;overflow:hidden}.stage{width:1920px;height:1080px;transform:scale(0.7);transform-origin:center center;position:relative}.slide{position:absolute;inset:0;width:1920px;height:1080px;background:var(--bg);overflow:hidden;padding:96px 128px;display:flex;flex-direction:column}.accent{color:var(--accent)}.mono{font-family:"JetBrains Mono",ui-monospace,monospace}.eyebrow{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:18px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}.rule{height:1px;background:rgba(245,245,247,.16);width:100%}.hair{stroke:rgba(245,245,247,.22);fill:none}.hair-strong{stroke:rgba(245,245,247,.4);fill:none}.accent-stroke{stroke:var(--accent);fill:none}.accent-fill{fill:var(--accent)}.chrome-top,.chrome-bottom{position:absolute;left:128px;right:128px;display:flex;justify-content:space-between;align-items:baseline;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:18px;letter-spacing:.18em;text-transform:uppercase}.chrome-top{top:48px;opacity:.55}.chrome-bottom{bottom:48px;opacity:.45}.t2xs{font-size:18px}.txs{font-size:22px}.tsm{font-size:28px}.tmd{font-size:36px}.tlg{font-size:48px}.txl{font-size:64px}.t2xl{font-size:88px}.t3xl{font-size:120px}.t4xl{font-size:160px}h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.02}p{line-height:1.45}.dim{opacity:.62}.dim2{opacity:.42}.deck-document{--bg:#0a0e1a;--ink:#f5f5f7;--accent:#5ac8fa}*{box-sizing:border-box;margin:0;padding:0}.deck-document,.deck-document{height:100%}.deck-document{background:#020306;font-family:"Inter Tight","Noto Sans SC",system-ui,sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center;overflow:hidden}.stage{width:1920px;height:1080px;transform:scale(0.7);transform-origin:center center;position:relative}.slide{position:absolute;inset:0;width:1920px;height:1080px;background:var(--bg);overflow:hidden;padding:96px 128px;display:flex;flex-direction:column}.accent{color:var(--accent)}.mono{font-family:"JetBrains Mono",ui-monospace,monospace}.eyebrow{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:18px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}.rule{height:1px;background:rgba(245,245,247,.16);width:100%}.hair{stroke:rgba(245,245,247,.22);fill:none}.hair-strong{stroke:rgba(245,245,247,.4);fill:none}.accent-stroke{stroke:var(--accent);fill:none}.accent-fill{fill:var(--accent)}.chrome-top,.chrome-bottom{position:absolute;left:128px;right:128px;display:flex;justify-content:space-between;align-items:baseline;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:18px;letter-spacing:.18em;text-transform:uppercase}.chrome-top{top:48px;opacity:.55}.chrome-bottom{bottom:48px;opacity:.45}.t2xs{font-size:18px}.txs{font-size:22px}.tsm{font-size:28px}.tmd{font-size:36px}.tlg{font-size:48px}.txl{font-size:64px}.t2xl{font-size:88px}.t3xl{font-size:120px}.t4xl{font-size:160px}h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.02}p{line-height:1.45}.dim{opacity:.62}.dim2{opacity:.42}.deck-document{--bg:#0a0e1a;--ink:#f5f5f7;--accent:#5ac8fa}*{box-sizing:border-box;margin:0;padding:0}.deck-document,.deck-document{height:100%}.deck-document{background:#020306;font-family:"Inter Tight","Noto Sans SC",system-ui,sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center;overflow:hidden}.stage{width:1920px;height:1080px;transform:scale(0.7);transform-origin:center center;position:relative}.slide{position:absolute;inset:0;width:1920px;height:1080px;background:var(--bg);overflow:hidden;padding:96px 128px;display:flex;flex-direction:column}.accent{color:var(--accent)}.mono{font-family:"JetBrains Mono",ui-monospace,monospace}.eyebrow{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:18px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}.rule{height:1px;background:rgba(245,245,247,.16);width:100%}.hair{stroke:rgba(245,245,247,.22);fill:none}.hair-strong{stroke:rgba(245,245,247,.4);fill:none}.accent-stroke{stroke:var(--accent);fill:none}.accent-fill{fill:var(--accent)}.chrome-top,.chrome-bottom{position:absolute;left:128px;right:128px;display:flex;justify-content:space-between;align-items:baseline;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:18px;letter-spacing:.18em;text-transform:uppercase}.chrome-top{top:48px;opacity:.55}.chrome-bottom{bottom:48px;opacity:.45}.t2xs{font-size:18px}.txs{font-size:22px}.tsm{font-size:28px}.tmd{font-size:36px}.tlg{font-size:48px}.txl{font-size:64px}.t2xl{font-size:88px}.t3xl{font-size:120px}.t4xl{font-size:160px}h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.02}p{line-height:1.45}.dim{opacity:.62}.dim2{opacity:.42}</style></head><body><div class="atelier-export-stage"><div class="deck-document"><div class="stage"><div class="deck-document">
+
+
+
+
+<title>AI Agent 工作原理</title>
+
+
+
+<div class="stage">
+
+
+<section class="slide active visible" data-slide-id="slide-1" data-player-page="0" id="slide-1">
+  <div class="chrome-top">
+    <span>AI AGENT · 工作原理</span>
+    <span class="accent">SEA INDIGO</span>
+    <span>№01 / 08</span>
+  </div>
+
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+    <div class="eyebrow">计算机专业 · 专题讲座</div>
+    <h1 class="t4xl" style="margin-top:40px">
+      AI Agent<br>
+      <span class="accent">工作原理</span>
+    </h1>
+    <div class="rule" style="margin:56px 0 40px;max-width:900px"></div>
+    <p class="tsm dim" style="max-width:880px">
+      从一个只会续写文本的模型, 到能规划、调用工具、
+      与彼此协作的智能体 —— 七个关键机制的拆解。
+    </p>
+    <div class="mono txs dim2" style="margin-top:56px;letter-spacing:.16em">
+      LLM 局限 → 架构 → ReAct → 工具 → 记忆 → 多 Agent → 案例
+    </div>
+  </div>
+
+  
+  <svg width="620" height="700" viewBox="0 0 620 700" style="position:absolute;right:128px;top:190px">
+    <g opacity=".9">
+      <rect x="180" y="40" width="260" height="86" class="accent-stroke" stroke-width="2"></rect>
+      <text x="310" y="93" text-anchor="middle" fill="#5ac8fa" font-size="26" font-family="JetBrains Mono, monospace">LLM</text>
+
+      <path d="M310 126 V 200" class="hair-strong" stroke-width="2"></path>
+      <path d="M304 188 L310 200 L316 188" class="hair-strong" stroke-width="2"></path>
+
+      <rect x="140" y="200" width="340" height="86" class="hair-strong" stroke-width="2"></rect>
+      <text x="310" y="253" text-anchor="middle" fill="#f5f5f7" font-size="26" font-family="Inter Tight, sans-serif">规划 · Planning</text>
+
+      <path d="M310 286 V 360" class="hair-strong" stroke-width="2"></path>
+      <path d="M304 348 L310 360 L316 348" class="hair-strong" stroke-width="2"></path>
+
+      <rect x="140" y="360" width="340" height="86" class="hair-strong" stroke-width="2"></rect>
+      <text x="310" y="413" text-anchor="middle" fill="#f5f5f7" font-size="26" font-family="Inter Tight, sans-serif">行动 · Action</text>
+
+      <path d="M310 446 V 520" class="hair-strong" stroke-width="2"></path>
+      <path d="M304 508 L310 520 L316 508" class="hair-strong" stroke-width="2"></path>
+
+      <rect x="140" y="520" width="340" height="86" class="hair-strong" stroke-width="2"></rect>
+      <text x="310" y="573" text-anchor="middle" fill="#f5f5f7" font-size="26" font-family="Inter Tight, sans-serif">观察 · Observation</text>
+
+      
+      <path d="M480 563 H 560 V 243 H 480" class="accent-stroke" stroke-width="2" stroke-dasharray="6 7"></path>
+      <path d="M492 237 L480 243 L492 249" class="accent-stroke" stroke-width="2"></path>
+      <text x="576" y="410" fill="#5ac8fa" font-size="20" font-family="JetBrains Mono, monospace" transform="rotate(90 576 410)">LOOP</text>
+
+      <circle cx="60" cy="243" r="6" class="accent-fill"></circle>
+      <circle cx="60" cy="403" r="6" class="accent-fill"></circle>
+      <circle cx="60" cy="563" r="6" class="accent-fill"></circle>
+      <path d="M66 243 H 140" class="hair" stroke-width="1.5"></path>
+      <path d="M66 403 H 140" class="hair" stroke-width="1.5"></path>
+      <path d="M66 563 H 140" class="hair" stroke-width="1.5"></path>
+      <text x="60" y="215" fill="#f5f5f7" opacity=".5" font-size="20" font-family="JetBrains Mono, monospace">01</text>
+      <text x="60" y="375" fill="#f5f5f7" opacity=".5" font-size="20" font-family="JetBrains Mono, monospace">02</text>
+      <text x="60" y="535" fill="#f5f5f7" opacity=".5" font-size="20" font-family="JetBrains Mono, monospace">03</text>
+    </g>
+  </svg>
+
+  <div class="chrome-bottom">
+    <span>1920 × 1080 · CANVAS</span>
+    <span class="accent">面向计算机专业本科生</span>
+    <span>08 PAGES</span>
+  </div>
+</section>
+
+
+<section class="slide" data-slide-id="slide-2" data-player-page="1" data-player-hidden="" id="slide-2">
+  <div class="chrome-top">
+    <span>01 · 局限</span>
+    <span class="accent">SEA INDIGO</span>
+    <span>№02 / 08</span>
+  </div>
+
+  <div style="flex:1;display:flex;flex-direction:column;padding-top:56px">
+    <div class="eyebrow">Problem</div>
+    <h2 class="t2xl" style="margin-top:24px">语言模型的<span class="accent">局限</span></h2>
+    <p class="tsm dim" style="margin-top:20px;max-width:1000px">
+      单次前向推理的模型, 本质是一个「条件概率分布」—— 它能续写, 但不能行动。
+    </p>
+
+    <div class="rule" style="margin:48px 0 0"></div>
+
+    
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:0">
+      <div style="padding:44px 40px 0 0;border-right:1px solid rgba(245,245,247,.14)">
+        <div class="mono accent" style="font-size:22px">01</div>
+        <div class="tlg" style="margin-top:20px;font-weight:700">知识截止</div>
+        <p class="txs dim" style="margin-top:18px">训练数据有时间边界, 无法回答发布之后的事实。</p>
+      </div>
+      <div style="padding:44px 40px 0 40px;border-right:1px solid rgba(245,245,247,.14)">
+        <div class="mono accent" style="font-size:22px">02</div>
+        <div class="tlg" style="margin-top:20px;font-weight:700">无法行动</div>
+        <p class="txs dim" style="margin-top:18px">只能输出文本, 不能检索、执行代码或调用接口。</p>
+      </div>
+      <div style="padding:44px 40px 0 40px;border-right:1px solid rgba(245,245,247,.14)">
+        <div class="mono accent" style="font-size:22px">03</div>
+        <div class="tlg" style="margin-top:20px;font-weight:700">上下文有限</div>
+        <p class="txs dim" style="margin-top:18px">窗口长度固定, 长任务中早期信息会被挤出。</p>
+      </div>
+      <div style="padding:44px 0 0 40px">
+        <div class="mono accent" style="font-size:22px">04</div>
+        <div class="tlg" style="margin-top:20px;font-weight:700">易产生幻觉</div>
+        <p class="txs dim" style="margin-top:18px">缺少外部验证闭环, 会以自信语气编造细节。</p>
+      </div>
+    </div>
+
+    
+    <div style="margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:32px">
+      <div style="border:1px solid rgba(245,245,247,.2);padding:36px 40px">
+        <div class="mono txs dim2" style="letter-spacing:.18em">TRADITIONAL LLM</div>
+        <div class="txl" style="margin-top:14px;font-weight:700">输入 → 输出</div>
+        <p class="txs dim" style="margin-top:12px">一次性, 无状态, 无反馈回路</p>
+      </div>
+      <div style="border:1px solid var(--accent);padding:36px 40px;background:rgba(90,200,250,.06)">
+        <div class="mono txs accent" style="letter-spacing:.18em">AGENT LOOP</div>
+        <div class="txl" style="margin-top:14px;font-weight:700">输入 → <span class="accent">行动</span> → 观察 → 再决策</div>
+        <p class="txs dim" style="margin-top:12px">多轮, 有状态, 由结果驱动下一步</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="chrome-bottom">
+    <span>语言模型的局限</span>
+    <span class="accent">LLM → AGENT</span>
+    <span>02 / 08</span>
+  </div>
+</section>
+
+
+<section class="slide" data-slide-id="slide-3" data-player-page="2" data-player-hidden="" id="slide-3">
+  <div class="chrome-top">
+    <span>02 · 架构</span>
+    <span class="accent">SEA INDIGO</span>
+    <span>№03 / 08</span>
+  </div>
+
+  <div style="flex:1;display:flex;flex-direction:column;padding-top:56px">
+    <div class="eyebrow">Architecture</div>
+    <h2 class="t2xl" style="margin-top:24px">Agent <span class="accent">基本架构</span></h2>
+    <p class="tsm dim" style="margin-top:18px;max-width:1100px">
+      一个 Agent = 大脑 (LLM) + 感知 (输入/观察) + 记忆 + 行动 (工具) + 循环控制。
+    </p>
+
+    
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;margin-top:24px">
+      <svg width="1664" height="560" viewBox="0 0 1664 560">
+        
+        <rect x="330" y="40" width="1000" height="480" class="hair" stroke-dasharray="8 8" stroke-width="1.5"></rect>
+        <text x="352" y="76" fill="#5ac8fa" font-size="20" font-family="JetBrains Mono, monospace" letter-spacing="3">AGENT</text>
+
+        
+        <rect x="30" y="215" width="220" height="130" class="hair-strong" stroke-width="2"></rect>
+        <text x="140" y="272" text-anchor="middle" fill="#f5f5f7" font-size="30" font-family="Inter Tight, sans-serif">用户输入</text>
+        <text x="140" y="312" text-anchor="middle" fill="#f5f5f7" opacity=".5" font-size="20" font-family="JetBrains Mono, monospace">TASK</text>
+        <path d="M250 280 H 330" class="hair-strong" stroke-width="2"></path>
+        <path d="M318 274 L330 280 L318 286" class="hair-strong" stroke-width="2"></path>
+
+        
+        <rect x="430" y="180" width="300" height="200" class="accent-stroke" stroke-width="2.5"></rect>
+        <text x="580" y="262" text-anchor="middle" fill="#5ac8fa" font-size="44" font-family="Inter Tight, sans-serif" font-weight="700">LLM</text>
+        <text x="580" y="308" text-anchor="middle" fill="#f5f5f7" font-size="24" font-family="Noto Sans SC, sans-serif">推理 · 决策</text>
+        <text x="580" y="344" text-anchor="middle" fill="#f5f5f7" opacity=".5" font-size="19" font-family="JetBrains Mono, monospace">PLANNER</text>
+
+        
+        <rect x="430" y="80" width="300" height="70" class="hair-strong" stroke-width="2"></rect>
+        <text x="580" y="124" text-anchor="middle" fill="#f5f5f7" font-size="26" font-family="Noto Sans SC, sans-serif">系统提示词</text>
+        <path d="M580 150 V 180" class="hair-strong" stroke-width="2"></path>
+        <path d="M574 168 L580 180 L586 168" class="hair-strong" stroke-width="2"></path>
+
+        
+        <rect x="430" y="430" width="300" height="70" class="hair-strong" stroke-width="2"></rect>
+        <text x="580" y="474" text-anchor="middle" fill="#f5f5f7" font-size="26" font-family="Noto Sans SC, sans-serif">记忆模块</text>
+        <path d="M580 430 V 380" class="accent-stroke" stroke-width="2" stroke-dasharray="6 6"></path>
+        <path d="M574 392 L580 380 L586 392" class="accent-stroke" stroke-width="2"></path>
+
+        
+        <rect x="960" y="180" width="300" height="200" class="hair-strong" stroke-width="2"></rect>
+        <text x="1110" y="262" text-anchor="middle" fill="#f5f5f7" font-size="40" font-family="Inter Tight, sans-serif" font-weight="700">工具</text>
+        <text x="1110" y="308" text-anchor="middle" fill="#f5f5f7" opacity=".6" font-size="21" font-family="JetBrains Mono, monospace">SEARCH · CODE · API</text>
+        <path d="M730 280 H 960" class="accent-stroke" stroke-width="2.5"></path>
+        <path d="M948 274 L960 280 L948 286" class="accent-stroke" stroke-width="2.5"></path>
+        <text x="845" y="262" text-anchor="middle" fill="#5ac8fa" font-size="20" font-family="JetBrains Mono, monospace">ACTION</text>
+
+        
+        <path d="M1110 380 V 470 H 730" class="hair-strong" stroke-width="2" stroke-dasharray="7 7"></path>
+        <path d="M742 464 L730 470 L742 476" class="hair-strong" stroke-width="2"></path>
+        <text x="930" y="500" text-anchor="middle" fill="#f5f5f7" opacity=".55" font-size="20" font-family="JetBrains Mono, monospace">OBSERVATION</text>
+
+        
+        <path d="M1260 280 H 1330" class="hair-strong" stroke-width="2"></path>
+        <path d="M1318 274 L1330 280 L1318 286" class="hair-strong" stroke-width="2"></path>
+        <rect x="1330" y="215" width="300" height="130" class="hair-strong" stroke-width="2"></rect>
+        <text x="1480" y="272" text-anchor="middle" fill="#f5f5f7" font-size="30" font-family="Noto Sans SC, sans-serif">最终结果</text>
+        <text x="1480" y="312" text-anchor="middle" fill="#f5f5f7" opacity=".5" font-size="20" font-family="JetBrains Mono, monospace">OUTPUT</text>
+
+        
+        <path d="M1400 345 V 540 H 140" class="accent-stroke" stroke-width="2" stroke-dasharray="5 8" opacity=".7"></path>
+        <path d="M146 528 L140 540 L154 540" class="accent-stroke" stroke-width="2" opacity=".7"></path>
+        <text x="770" y="556" text-anchor="middle" fill="#5ac8fa" font-size="20" font-family="JetBrains Mono, monospace" letter-spacing="4">AGENT LOOP · 直到任务完成</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="chrome-bottom">
+    <span>Agent 基本架构</span>
+    <span class="accent">感知 → 推理 → 行动 → 观察</span>
+    <span>03 / 08</span>
+  </div>
+</section><section class="slide" data-slide-id="slide-4" data-player-page="3" data-player-hidden="" id="slide-4">
+    <div class="chrome-top">
+      <span>AI AGENT 工作原理</span>
+      <span class="accent">03 — ReAct</span>
+      <span>№ 04 / 08</span>
+    </div>
+
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:40px">
+      <div class="eyebrow">Reason + Act · 交替循环</div>
+      <h1 class="t3xl" style="margin-top:24px">
+        ReAct：让模型<span class="accent">边想边做</span>
+      </h1>
+      <p class="tsm dim" style="margin-top:20px;max-width:1180px">
+        单次生成只能"想"；ReAct 把推理轨迹与外部动作交织成一条可观察、可中断、可回滚的执行链。
+      </p>
+
+      
+      <div style="margin-top:70px">
+        <svg width="1664" height="430" viewBox="0 0 1664 430" role="img" aria-label="ReAct Thought Action Observation 循环流程图">
+          
+          <g>
+            <rect x="640" y="8" width="384" height="62" class="hair-strong" fill="none" stroke-width="1"></rect>
+            <text x="832" y="47" text-anchor="middle" fill="#f5f5f7" font-family="'JetBrains Mono',monospace" font-size="22" letter-spacing="4">TASK · 用户任务输入</text>
+            <line x1="832" y1="70" x2="832" y2="118" class="accent-stroke" stroke-width="2"></line>
+            <path d="M826 112 L832 120 L838 112" class="accent-stroke" stroke-width="2"></path>
+          </g>
+
+          
+          <g>
+            
+            <rect x="64" y="128" width="440" height="170" class="hair-strong" stroke-width="1"></rect>
+            <text x="96" y="176" fill="#5ac8fa" font-family="'JetBrains Mono',monospace" font-size="18" letter-spacing="5">01 · THOUGHT</text>
+            <text x="96" y="228" fill="#f5f5f7" font-family="'Inter Tight','Noto Sans SC',sans-serif" font-size="34" font-weight="800">推理</text>
+            <text x="96" y="268" fill="#f5f5f7" opacity=".62" font-family="'Noto Sans SC',sans-serif" font-size="22">拆解目标 · 决定下一步做什么</text>
+
+            
+            <rect x="612" y="128" width="440" height="170" class="hair-strong" stroke-width="1"></rect>
+            <text x="644" y="176" fill="#5ac8fa" font-family="'JetBrains Mono',monospace" font-size="18" letter-spacing="5">02 · ACTION</text>
+            <text x="644" y="228" fill="#f5f5f7" font-family="'Inter Tight','Noto Sans SC',sans-serif" font-size="34" font-weight="800">行动</text>
+            <text x="644" y="268" fill="#f5f5f7" opacity=".62" font-family="'Noto Sans SC',sans-serif" font-size="22">调用工具 · 检索 / 计算 / 执行</text>
+
+            
+            <rect x="1160" y="128" width="440" height="170" class="hair-strong" stroke-width="1"></rect>
+            <text x="1192" y="176" fill="#5ac8fa" font-family="'JetBrains Mono',monospace" font-size="18" letter-spacing="5">03 · OBSERVATION</text>
+            <text x="1192" y="228" fill="#f5f5f7" font-family="'Inter Tight','Noto Sans SC',sans-serif" font-size="34" font-weight="800">观察</text>
+            <text x="1192" y="268" fill="#f5f5f7" opacity=".62" font-family="'Noto Sans SC',sans-serif" font-size="22">读取结果 · 写回上下文窗口</text>
+          </g>
+
+          
+          <g>
+            <line x1="504" y1="213" x2="604" y2="213" class="accent-stroke" stroke-width="2"></line>
+            <path d="M596 207 L606 213 L596 219" class="accent-stroke" stroke-width="2"></path>
+            <line x1="1052" y1="213" x2="1152" y2="213" class="accent-stroke" stroke-width="2"></line>
+            <path d="M1144 207 L1154 213 L1144 219" class="accent-stroke" stroke-width="2"></path>
+          </g>
+
+          
+          <g>
+            <path d="M1380 298 L1380 356 L284 356 L284 306" class="hair-strong" stroke-width="1.5" stroke-dasharray="6 7"></path>
+            <path d="M278 314 L284 304 L290 314" class="hair-strong" stroke-width="1.5"></path>
+            <text x="832" y="386" text-anchor="middle" fill="#f5f5f7" opacity=".42" font-family="'JetBrains Mono',monospace" font-size="18" letter-spacing="5">
+              LOOP · 观察结果回灌，进入下一轮推理（最多 N 轮）
+            </text>
+          </g>
+
+          
+          <g>
+            <line x1="1600" y1="213" x2="1640" y2="213" class="hair-strong" stroke-width="1.5"></line>
+          </g>
+        </svg>
+
+        
+        <div style="display:flex;gap:40px;margin-top:8px;align-items:center">
+          <div style="width:64px;height:1px;background:rgba(245,245,247,.4)"></div>
+          <div class="mono txs dim" style="letter-spacing:.16em;text-transform:uppercase">
+            终止条件 → <span class="accent">FINAL ANSWER</span> 或 达到最大步数
+          </div>
+        </div>
+      </div>
+
+      
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:64px">
+        <div style="border-top:1px solid rgba(245,245,247,.22);padding-top:24px">
+          <div class="mono accent t2xs" style="letter-spacing:.2em">TRACEABLE</div>
+          <div class="tsm" style="margin-top:12px;font-weight:700">推理过程外显</div>
+          <p class="txs dim" style="margin-top:8px">Thought 写在文本里，可打印、可断点调试。</p>
+        </div>
+        <div style="border-top:1px solid rgba(245,245,247,.22);padding-top:24px">
+          <div class="mono accent t2xs" style="letter-spacing:.2em">GROUNDED</div>
+          <div class="tsm" style="margin-top:12px;font-weight:700">每步都有事实依据</div>
+          <p class="txs dim" style="margin-top:8px">Observation 来自真实工具返回，而非模型臆测。</p>
+        </div>
+        <div style="border-top:1px solid rgba(245,245,247,.22);padding-top:24px">
+          <div class="mono accent t2xs" style="letter-spacing:.2em">INTERRUPTIBLE</div>
+          <div class="tsm" style="margin-top:12px;font-weight:700">可中断与回滚</div>
+          <p class="txs dim" style="margin-top:8px">任一循环结束后都能暂停，交由人确认再继续。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chrome-bottom">
+      <span>REACT = REASONING + ACTING</span>
+      <span>1920 × 1080</span>
+      <span class="accent">SLIDE 04</span>
+    </div>
+  </section><section class="slide" data-slide-id="slide-5" data-player-page="4" data-player-hidden="" id="slide-5">
+    <div class="chrome-top">
+      <span>AI AGENT 工作原理</span>
+      <span class="accent">04 — TOOL CALLING</span>
+      <span>№ 05 / 08</span>
+    </div>
+
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:40px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:64px">
+        <div>
+          <div class="eyebrow">Tool Calling · 结构化出参</div>
+          <h1 class="t3xl" style="margin-top:24px">
+            工具调用：<span class="accent">把意图翻译成 API</span>
+          </h1>
+        </div>
+        <p class="txs dim" style="max-width:560px;text-align:right">
+          模型不执行任何代码。它只输出一个 JSON 参数对象，由运行时（Runtime）负责真正调用，并把结果回填上下文。
+        </p>
+      </div>
+
+      <div class="rule" style="margin-top:44px"></div>
+
+      
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:56px;position:relative">
+        
+        <svg style="position:absolute;top:52px;left:0;width:100%;height:4px" preserveAspectRatio="none" viewBox="0 0 1664 4">
+          <line x1="0" y1="2" x2="1664" y2="2" stroke="rgba(245,245,247,.22)" stroke-width="1" stroke-dasharray="6 8"></line>
+        </svg>
+
+        <div style="padding-right:32px;position:relative">
+          <div class="mono accent t2xs" style="letter-spacing:.2em">STEP 01</div>
+          <div style="width:20px;height:20px;border:2px solid var(--accent);background:var(--bg);border-radius:50%;margin-top:38px"></div>
+          <div class="tsm" style="margin-top:28px;font-weight:700">模型出参</div>
+          <p class="txs dim" style="margin-top:10px">生成 <span class="mono accent">tool_calls[]</span>，含函数名与 JSON 参数。</p>
+        </div>
+
+        <div style="padding-right:32px;position:relative">
+          <div class="mono accent t2xs" style="letter-spacing:.2em">STEP 02</div>
+          <div style="width:20px;height:20px;border:2px solid var(--accent);background:var(--bg);border-radius:50%;margin-top:38px"></div>
+          <div class="tsm" style="margin-top:28px;font-weight:700">Schema 校验</div>
+          <p class="txs dim" style="margin-top:10px">对照 JSON Schema 验类型，失败则回炉重生成。</p>
+        </div>
+
+        <div style="padding-right:32px;position:relative">
+          <div class="mono accent t2xs" style="letter-spacing:.2em">STEP 03</div>
+          <div style="width:20px;height:20px;border:2px solid var(--accent);background:var(--bg);border-radius:50%;margin-top:38px"></div>
+          <div class="tsm" style="margin-top:28px;font-weight:700">Runtime 执行</div>
+          <p class="txs dim" style="margin-top:10px">沙箱内真实调用 API / 检索库 / 计算进程。</p>
+        </div>
+
+        <div style="padding-right:32px;position:relative">
+          <div class="mono accent t2xs" style="letter-spacing:.2em">STEP 04</div>
+          <div style="width:20px;height:20px;border:2px solid var(--accent);background:var(--bg);border-radius:50%;margin-top:38px"></div>
+          <div class="tsm" style="margin-top:28px;font-weight:700">结果回填</div>
+          <p class="txs dim" style="margin-top:10px">返回值以 <span class="mono">role:tool</span> 写入上下文。</p>
+        </div>
+
+        <div>
+          <div class="mono accent t2xs" style="letter-spacing:.2em">STEP 05</div>
+          <div style="width:20px;height:20px;border:2px solid var(--accent);background:var(--accent);border-radius:50%;margin-top:38px"></div>
+          <div class="tsm" style="margin-top:28px;font-weight:700">继续推理</div>
+          <p class="txs dim" style="margin-top:10px">模型基于新事实决定下一步或给出最终答案。</p>
+        </div>
+      </div>
+
+      <div class="rule" style="margin-top:56px"></div>
+
+      
+      <div style="margin-top:40px">
+        <div class="mono t2xs dim2" style="letter-spacing:.2em;text-transform:uppercase">对比 · 两种工具接入方式</div>
+        <table style="width:100%;border-collapse:collapse;margin-top:20px">
+          <thead>
+            <tr>
+              <th style="text-align:left;padding:16px 0;border-bottom:1px solid rgba(245,245,247,.4);width:200px"></th>
+              <th style="text-align:left;padding:16px 32px;border-bottom:1px solid rgba(245,245,247,.4)">
+                <span class="mono accent txs" style="letter-spacing:.14em">FUNCTION CALLING</span>
+              </th>
+              <th style="text-align:left;padding:16px 32px;border-bottom:1px solid rgba(245,245,247,.4)">
+                <span class="mono txs dim" style="letter-spacing:.14em">PROMPT PARSING（早期方案）</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="txs">
+            <tr style="border-bottom:1px solid rgba(245,245,247,.12)">
+              <td class="dim" style="padding:16px 0">触发方式</td>
+              <td style="padding:16px 32px">原生结构化出参，无需正则解析</td>
+              <td style="padding:16px 32px" class="dim">让模型在文本里"假装"写 JSON，再正则抽取</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(245,245,247,.12)">
+              <td class="dim" style="padding:16px 0">可靠性</td>
+              <td style="padding:16px 32px" class="accent">高 · Schema 强约束</td>
+              <td style="padding:16px 32px" class="dim">低 · 格式漂移易致解析失败</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(245,245,247,.12)">
+              <td class="dim" style="padding:16px 0">上下文开销</td>
+              <td style="padding:16px 32px">工具定义走独立字段，不占正文</td>
+              <td style="padding:16px 32px" class="dim">工具说明挤进 system prompt，token 更贵</td>
+            </tr>
+            <tr>
+              <td class="dim" style="padding:16px 0">适用</td>
+              <td style="padding:16px 32px">生产级 Agent（OpenAI / Anthropic / 通义）</td>
+              <td style="padding:16px 32px" class="dim">本地小模型、无原生 tool 支持的场景</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="chrome-bottom">
+      <span>MODEL EMITS JSON · RUNTIME EXECUTES</span>
+      <span>1920 × 1080</span>
+      <span class="accent">SLIDE 05</span>
+    </div>
+  </section><section class="slide" data-slide-id="slide-6" data-player-page="5" data-player-hidden="" id="slide-6">
+  <div class="chrome-top">
+    <span>AI AGENT 工作原理</span>
+    <span>MEMORY ARCHITECTURE</span>
+    <span>№06 / 08</span>
+  </div>
+
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:36px;padding-bottom:36px">
+    <div class="eyebrow">05 · 记忆系统</div>
+    <h1 class="t2xl" style="margin-top:20px">短期记忆 <span class="dim2">与</span> 长期记忆</h1>
+    <p class="tsm dim" style="margin-top:18px;max-width:1240px">
+      上下文窗口是工作台, 不是仓库 —— 短期记忆随会话流动, 长期记忆被检索回来。
+    </p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px;align-items:start">
+
+      
+      <div style="border-top:2px solid var(--accent);padding-top:28px">
+        <div class="mono accent" style="font-size:20px;letter-spacing:.2em;text-transform:uppercase">短期记忆 · CONTEXT</div>
+        <div class="tmd" style="margin-top:14px;font-weight:700">上下文窗口</div>
+        <svg viewBox="0 0 820 200" style="width:100%;height:auto;margin-top:26px" aria-label="上下文窗口示意">
+          <rect x="1" y="1" width="818" height="198" class="hair" stroke-width="1"></rect>
+          <line x1="60" y1="0" x2="60" y2="200" class="accent-stroke" stroke-width="2"></line>
+          <text x="70" y="34" class="mono" fill="#5ac8fa" font-size="18" letter-spacing="2">WINDOW</text>
+          <g font-family="'JetBrains Mono',monospace" font-size="19" fill="rgba(245,245,247,.72)">
+            <text x="24" y="72">01</text><text x="88" y="72">用户提问</text>
+            <text x="24" y="112">02</text><text x="88" y="112">模型思考</text>
+            <text x="24" y="152">03</text><text x="88" y="152">工具返回结果</text>
+            <text x="24" y="192">04</text><text x="88" y="192">继续推理 …</text>
+          </g>
+          <line x1="330" y1="52" x2="330" y2="176" stroke="rgba(245,245,247,.18)" stroke-width="1" stroke-dasharray="4 6"></line>
+          <text x="352" y="76" font-family="'JetBrains Mono',monospace" font-size="17" fill="rgba(245,245,247,.4)">TOKEN LIMIT</text>
+          <text x="352" y="106" font-family="'JetBrains Mono',monospace" font-size="17" fill="rgba(245,245,247,.4)">超出即被截断</text>
+        </svg>
+        <ul class="tsm dim" style="margin-top:24px;list-style:none;display:flex;flex-direction:column;gap:10px">
+          <li>— 一次任务内可见的全部信息</li>
+          <li>— 容量固定, 溢出即丢失</li>
+          <li>— 会话结束即清空</li>
+        </ul>
+      </div>
+
+      
+      <div style="border-top:2px solid rgba(245,245,247,.35);padding-top:28px">
+        <div class="mono" style="font-size:20px;letter-spacing:.2em;text-transform:uppercase;opacity:.7">长期记忆 · STORE</div>
+        <div class="tmd" style="margin-top:14px;font-weight:700">向量库 / 知识库</div>
+        <svg viewBox="0 0 820 200" style="width:100%;height:auto;margin-top:26px" aria-label="长期记忆检索示意">
+          <ellipse cx="150" cy="46" rx="98" ry="24" class="hair-strong" stroke-width="1.6"></ellipse>
+          <path d="M52 46 v96 a98 24 0 0 0 196 0 v-96" class="hair-strong" stroke-width="1.6"></path>
+          <path d="M52 96 a98 24 0 0 0 196 0" class="hair" stroke-width="1.4"></path>
+          <path d="M52 146 a98 24 0 0 0 196 0" class="hair" stroke-width="1.4"></path>
+          <text x="150" y="196" text-anchor="middle" class="mono" fill="rgba(245,245,247,.55)" font-size="18" letter-spacing="2">VECTOR STORE</text>
+
+          <line x1="300" y1="110" x2="450" y2="110" class="accent-stroke" stroke-width="2"></line>
+          <polygon points="450,110 436,103 436,117" fill="#5ac8fa"></polygon>
+          <text x="375" y="96" text-anchor="middle" class="mono" fill="#5ac8fa" font-size="18" letter-spacing="2">RETRIEVE</text>
+
+          <rect x="470" y="52" width="330" height="116" class="hair" stroke-width="1.6"></rect>
+          <text x="494" y="92" font-family="'Inter Tight','Noto Sans SC',sans-serif" font-size="26" font-weight="700" fill="#f5f5f7">写入 → 嵌入 → 索引</text>
+          <text x="494" y="132" font-family="'Inter Tight','Noto Sans SC',sans-serif" font-size="22" fill="rgba(245,245,247,.6)">按语义相似度召回</text>
+        </svg>
+        <ul class="tsm dim" style="margin-top:24px;list-style:none;display:flex;flex-direction:column;gap:10px">
+          <li>— 跨会话持久保存</li>
+          <li>— 只把相关片段注入上下文</li>
+          <li>— 成本低, 容量近乎无限</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:56px;border-top:1px solid rgba(245,245,247,.16);padding-top:28px">
+      <svg viewBox="0 0 1664 96" style="width:100%;height:auto" aria-label="记忆读写流程">
+        <g font-family="'Inter Tight','Noto Sans SC',sans-serif" font-size="24" font-weight="600" text-anchor="middle">
+          <rect x="0" y="24" width="300" height="52" class="hair-strong" stroke-width="1.6"></rect>
+          <text x="150" y="57" fill="#f5f5f7">当前对话</text>
+
+          <line x1="300" y1="50" x2="470" y2="50" class="hair-strong" stroke-width="1.6"></line>
+          <polygon points="470,50 456,43 456,57" fill="rgba(245,245,247,.5)"></polygon>
+
+          <rect x="470" y="24" width="300" height="52" fill="rgba(90,200,250,.12)" stroke="#5ac8fa" stroke-width="1.6"></rect>
+          <text x="620" y="57" fill="#5ac8fa">写入长期记忆</text>
+
+          <line x1="770" y1="50" x2="940" y2="50" class="accent-stroke" stroke-width="1.6"></line>
+          <polygon points="940,50 926,43 926,57" fill="#5ac8fa"></polygon>
+
+          <rect x="940" y="24" width="300" height="52" class="hair-strong" stroke-width="1.6"></rect>
+          <text x="1090" y="57" fill="#f5f5f7">向量索引</text>
+
+          <line x1="1240" y1="50" x2="1400" y2="50" class="accent-stroke" stroke-width="1.6"></line>
+          <polygon points="1400,50 1386,43 1386,57" fill="#5ac8fa"></polygon>
+
+          <rect x="1400" y="24" width="264" height="52" fill="rgba(90,200,250,.12)" stroke="#5ac8fa" stroke-width="1.6"></rect>
+          <text x="1532" y="57" fill="#5ac8fa">检索回上下文</text>
+        </g>
+        <text x="0" y="16" font-family="'JetBrains Mono',monospace" font-size="15" letter-spacing="2" fill="rgba(245,245,247,.4)">WRITE</text>
+        <text x="940" y="16" font-family="'JetBrains Mono',monospace" font-size="15" letter-spacing="2" fill="rgba(245,245,247,.4)">INDEX</text>
+        <text x="1400" y="16" font-family="'JetBrains Mono',monospace" font-size="15" letter-spacing="2" fill="rgba(245,245,247,.4)">RECALL</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="chrome-bottom">
+    <span>1920 × 1080 · CANVAS · KBD ← →</span>
+    <span class="accent">AI AGENT 工作原理</span>
+    <span>MEMORY · 06</span>
+  </div>
+</section><section class="slide" data-slide-id="slide-7" data-player-page="6" data-player-hidden="" id="slide-7">
+    <div class="chrome-top">
+      <span>AI AGENT 工作原理</span>
+      <span>06 · 多 Agent 协作</span>
+      <span class="accent">№07 / 08</span>
+    </div>
+
+    <div style="margin-top:56px">
+      <div class="eyebrow">Multi-Agent Orchestration</div>
+      <h1 class="t2xl" style="margin-top:20px">把一个任务拆开，<span class="accent">让 Agent 各司其职</span></h1>
+      <p class="tsm dim" style="margin-top:18px;max-width:1180px">单 Agent 的上下文与工具集会随任务复杂度饱和；协作式架构用「分工 + 协调」换取可控的扩展性。</p>
+    </div>
+
+    <div style="margin-top:56px;display:flex;flex-direction:column;gap:0">
+      <div style="display:grid;grid-template-columns:1fr 64px 1fr 64px 1fr;align-items:stretch">
+
+        <div class="lane">
+          <div class="lane-tag">Agent 01</div>
+          <div class="lane-name">Planner <span class="accent">规划者</span></div>
+          <div class="lane-desc">拆解目标，产出可执行的步骤清单与验收条件。</div>
+          <div class="step hot">TASK → SUBGOALS</div>
+          <div class="step">输出：计划树</div>
+        </div>
+
+        <div class="arrowcell">
+          <svg width="64" height="120" viewBox="0 0 64 120" aria-hidden="true">
+            <line x1="4" y1="60" x2="52" y2="60" class="hair-strong" stroke-width="1.5"></line>
+            <path d="M52 54 L60 60 L52 66 Z" fill="rgba(245,245,247,.55)"></path>
+          </svg>
+        </div>
+
+        <div class="lane">
+          <div class="lane-tag">Agent 02</div>
+          <div class="lane-name">Worker <span class="accent">执行者</span></div>
+          <div class="lane-desc">按计划调用工具：检索、写码、抓取，返回带引用的结果。</div>
+          <div class="step">PLAN → TOOL CALL</div>
+          <div class="step hot">输出：中间产物</div>
+        </div>
+
+        <div class="arrowcell">
+          <svg width="64" height="120" viewBox="0 0 64 120" aria-hidden="true">
+            <line x1="4" y1="60" x2="52" y2="60" class="hair-strong" stroke-width="1.5"></line>
+            <path d="M52 54 L60 60 L52 66 Z" fill="rgba(245,245,247,.55)"></path>
+          </svg>
+        </div>
+
+        <div class="lane">
+          <div class="lane-tag">Agent 03</div>
+          <div class="lane-name">Critic <span class="accent">评审者</span></div>
+          <div class="lane-desc">校验事实与格式，不合格则退回重做，合格才放行。</div>
+          <div class="step">VERIFY → PASS / FAIL</div>
+          <div class="step hot">输出：评审意见</div>
+        </div>
+
+      </div>
+
+      <div style="margin-top:36px">
+        <div class="bus-label">Shared Blackboard · 共享工作区</div>
+        <div class="bus" style="margin-top:14px"></div>
+        <div style="display:flex;justify-content:space-between;margin-top:14px">
+          <span class="mono txs dim2">状态同步</span>
+          <span class="mono txs dim2">消息路由</span>
+          <span class="mono txs dim2">失败重试</span>
+          <span class="mono txs dim2">结果聚合</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="principle" style="margin-top:auto">
+      <div class="num">01</div>
+      <div class="txt"><strong>上下文隔离</strong> — 每个 Agent 只持有自己需要的信息，避免单个窗口被无关细节撑满。</div>
+      <div class="num">02</div>
+      <div class="txt"><strong>职责单一</strong> — 一个 Agent 只做一类事，提示词更短、失败更易定位。</div>
+      <div class="num">03</div>
+      <div class="txt"><strong>可并行</strong> — 无依赖的子任务同时推进，总耗时取决于最长链路而非所有步骤之和。</div>
+    </div>
+
+    <div class="chrome-bottom">
+      <span>1920 × 1080 · Canvas</span>
+      <span>Multi-Agent · Orchestration</span>
+      <span class="accent">AI AGENT 工作原理</span>
+    </div>
+  </section><section class="slide" data-slide-id="slide-8" data-player-page="7" data-player-hidden="" id="slide-8">
+    <div class="chrome-top">
+      <span>AI AGENT 工作原理</span>
+      <span>07 · 论文调研案例</span>
+      <span class="accent">№08 / 08</span>
+    </div>
+
+    <div style="margin-top:56px">
+      <div class="eyebrow">Case Study · Automated Literature Survey</div>
+      <h1 class="t2xl" style="margin-top:20px">一个跑通的<span class="accent">论文调研</span>流水线</h1>
+      <p class="tsm dim" style="margin-top:18px;max-width:1240px">输入一句研究问题，输出一份带引用的综述草稿；全程无人值守，人只在两处卡点介入。</p>
+    </div>
+
+    <div class="flow" style="margin-top:52px">
+      <div class="node">
+        <div class="idx">STEP 01</div>
+        <div class="ttl">定义问题</div>
+        <div class="sub">QUERY</div>
+        <div class="desc">给定研究方向与时间窗口，规划者生成检索式。</div>
+      </div>
+
+      <div class="arrowcell">
+        <svg width="44" height="60" viewBox="0 0 44 60" aria-hidden="true">
+          <line x1="2" y1="30" x2="34" y2="30" class="hair-strong" stroke-width="1.5"></line>
+          <path d="M34 24 L42 30 L34 36 Z" fill="rgba(245,245,247,.55)"></path>
+        </svg>
+      </div>
+
+      <div class="node">
+        <div class="idx">STEP 02</div>
+        <div class="ttl">批量检索</div>
+        <div class="sub">RETRIEVE</div>
+        <div class="desc">并行调用文献 API，抓取标题、摘要与被引数。</div>
+      </div>
+
+      <div class="arrowcell">
+        <svg width="44" height="60" viewBox="0 0 44 60" aria-hidden="true">
+          <line x1="2" y1="30" x2="34" y2="30" class="hair-strong" stroke-width="1.5"></line>
+          <path d="M34 24 L42 30 L34 36 Z" fill="rgba(245,245,247,.55)"></path>
+        </svg>
+      </div>
+
+      <div class="node">
+        <div class="idx">STEP 03</div>
+        <div class="ttl">筛选去重</div>
+        <div class="sub">FILTER</div>
+        <div class="desc">按相关性打分排序，合并重复条目，保留候选集。</div>
+      </div>
+
+      <div class="arrowcell">
+        <svg width="44" height="60" viewBox="0 0 44 60" aria-hidden="true">
+          <line x1="2" y1="30" x2="34" y2="30" class="hair-strong" stroke-width="1.5"></line>
+          <path d="M34 24 L42 30 L34 36 Z" fill="rgba(245,245,247,.55)"></path>
+        </svg>
+      </div>
+
+      <div class="node">
+        <div class="idx">STEP 04</div>
+        <div class="ttl">深读归纳</div>
+        <div class="sub">SYNTHESIZE</div>
+        <div class="desc">逐篇抽取方法与结论，写入带出处的结构化笔记。</div>
+      </div>
+
+      <div class="arrowcell">
+        <svg width="44" height="60" viewBox="0 0 44 60" aria-hidden="true">
+          <line x1="2" y1="30" x2="34" y2="30" class="accent-stroke" stroke-width="1.5"></line>
+          <path d="M34 24 L42 30 L34 36 Z" fill="#5ac8fa"></path>
+        </svg>
+      </div>
+
+      <div class="node final">
+        <div class="idx">STEP 05</div>
+        <div class="ttl">综述成稿</div>
+        <div class="sub">DRAFT</div>
+        <div class="desc">按主题分组撰写，每条论断附引用编号，交付人审。</div>
+      </div>
+    </div>
+
+    <div class="metrics" style="margin-top:auto">
+      <div class="metric">
+        <div class="k">Papers Screened</div>
+        <div class="v">240<span class="unit">篇</span></div>
+        <div class="n">检索命中后进入筛选池</div>
+      </div>
+      <div class="metric">
+        <div class="k">Kept After Filter</div>
+        <div class="v">36<span class="unit">篇</span></div>
+        <div class="n">相关性达标并去重后保留</div>
+      </div>
+      <div class="metric">
+        <div class="k">Human Touchpoints</div>
+        <div class="v">2<span class="unit">次</span></div>
+        <div class="n">确认问题定义 · 终稿审校</div>
+      </div>
+      <div class="metric" style="border-left:3px solid var(--accent);padding-left:28px">
+        <div class="k">Takeaway</div>
+        <div class="takeaway" style="margin-top:8px">Agent 的价值不在「会聊天」，而在把一次任务变成可重复、可审计的流程。</div>
+      </div>
+    </div>
+
+    <div class="chrome-bottom">
+      <span>1920 × 1080 · Canvas</span>
+      <span>Case Study · Literature Survey</span>
+      <span class="accent">AI AGENT 工作原理</span>
+    </div>
+  </section>
+
+</div>
+
+</div></div></div></div><script>function normalizeCanvas(page,stop){
+  for(let el=page?.parentElement;el && el!==stop;el=el.parentElement){
+    const c=getComputedStyle(el);
+    if(el.offsetWidth>=1800 && el.offsetWidth<=2000 && el.offsetHeight>=1000 && el.offsetHeight<=1120 && c.transform!=='none'){
+      for(const [k,v] of Object.entries({transform:'none',left:'0',top:'0',margin:'0',position:'relative'}))el.style.setProperty(k,v,'important');
+    }
+  }
+};const pages=[...document.querySelectorAll('[data-player-page]')];normalizeCanvas(pages[0],document.querySelector('.atelier-export-stage'));let i=0;function show(n){i=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,j)=>{p.toggleAttribute('data-player-hidden',j!==i);p.classList.toggle('active',j===i);p.classList.toggle('visible',j===i)});document.querySelectorAll('[data-deck-batch]').forEach(b=>b.toggleAttribute('data-batch-hidden',!b.contains(pages[i])));normalizeCanvas(pages[i],document.querySelector('.atelier-export-stage'));resize()}function resize(){const s=Math.min(innerWidth/1920,innerHeight/1080);document.querySelector('.atelier-export-stage').style.transform='translate(-50%,-50%) scale('+s+')'}addEventListener('resize',resize);addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(i+1);if(e.key==='ArrowLeft')show(i-1)});document.addEventListener('click',()=>show(i+1));show(0);</script></body></html>

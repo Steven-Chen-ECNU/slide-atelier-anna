@@ -1,0 +1,36 @@
+import {chromium} from 'playwright-core';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
+const page=await browser.newPage({viewport:{width:1440,height:1000}});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+try{
+ for(const mode of ['professional','creative']){
+  await page.goto(process.env.TEST_URL||'http://127.0.0.1:5179');
+  await page.locator('#brief').fill('AI Agent 工作原理，面向计算机本科生，包含架构和流程');
+  await page.locator('#pages').fill('4');
+  await page.locator('[data-mode="'+mode+'"]').click();
+  await page.locator('[data-action="outline"]').click();
+  await page.locator('#title').waitFor();
+  assert.equal(await page.locator('.outline-row').count(),4);
+  await page.locator('[data-action="styles"]').click();
+  await page.locator('[data-style]').first().waitFor({timeout:60000});
+  await page.locator('[data-style]').first().click();
+  await page.locator('[data-action="generate"]').click();
+  await page.locator('#stage').waitFor({timeout:60000});
+  assert.match(await page.locator('#counter').innerText(),/1 \/ 4/);
+  await page.locator('[data-action="next"]').click();
+  assert.match(await page.locator('#counter').innerText(),/2 \/ 4/);
+  await page.locator('#instruction').fill('突出核心概念');
+  await page.locator('[data-action="revise"]').click();
+  await page.locator('.busy').waitFor({state:'hidden',timeout:60000});
+  const dl=page.waitForEvent('download');await page.locator('[data-action="download"]').click();
+  assert.match((await dl).suggestedFilename(),/\.html$/);
+  await page.locator('[data-action="history"]').first().click();
+  await page.locator('[data-action="open"]').first().click();
+  await page.locator('#stage').waitFor();
+  await page.screenshot({path:'test-results/'+mode+'.png',fullPage:true});
+  console.log(mode,'workflow passed');
+ }
+ assert.deepEqual(errors,[]);
+} finally {await browser.close();}
+

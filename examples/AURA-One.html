@@ -1,0 +1,442 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#10131a;overflow:hidden}.atelier-export-stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden}.deck-document,.deck-batch{position:relative;width:1920px;height:1080px;overflow:hidden}[data-player-hidden],[data-batch-hidden]{display:none!important} .deck-document{margin:0;background:#10131a;overflow:hidden}.atelier-export-stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden}.deck-document,.deck-batch{position:relative;width:1920px;height:1080px;overflow:hidden}[data-player-hidden],[data-batch-hidden]{display:none!important}@scope ([data-deck-batch="0"]){*{margin:0;padding:0;box-sizing:border-box}:scope{--paper:#E9E5DB;--paper-deep:#DCD6C4;--sun:#F1EE2E;--sun-soft:#F8F39B;--haze:#F0DA7C;--ink:#1B2566;--ember:#E26B4A;--serif:"Instrument Serif","Noto Serif SC",Georgia,serif;--sans:"Archivo","Noto Sans SC",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}:scope,:scope{width:100%;height:100%;margin:0;overflow:hidden;background:var(--paper)}.deck-viewport{position:absolute;inset:0;overflow:hidden;background:var(--paper)}.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--paper);overflow:hidden}.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--paper);transition:opacity .28s ease}.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}img,video,canvas,svg{max-width:100%;max-height:100%}.deck-controls{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}.nav-hint{position:absolute;left:48px;bottom:34px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink);opacity:.4;z-index:1000}.pagenum{position:absolute;right:48px;bottom:34px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--ink);opacity:.75}.sun-bloom{position:absolute;pointer-events:none;border-radius:50%}.ember-bloom{position:absolute;pointer-events:none;border-radius:50%}.micro{font-family:var(--sans);font-weight:600;font-size:14px;letter-spacing:.24em;color:var(--ink);text-transform:uppercase}.micro-cn{font-family:"Noto Sans SC",sans-serif;font-weight:600;font-size:22px;letter-spacing:.3em;color:var(--ink)}.display{font-family:var(--serif);font-weight:400;line-height:.86;letter-spacing:-.018em;color:var(--ink)}.headline{font-family:var(--serif);font-weight:400;font-size:88px;line-height:1.06;letter-spacing:-.005em;color:var(--ink)}.body{font-family:var(--sans);font-weight:400;font-size:24px;line-height:1.5;color:var(--ink)}.hairline{border:0;border-top:1px solid var(--ink);width:100%}.hairline-soft{border:0;border-top:1px solid rgba(27,37,102,.18);width:100%}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.2s!important}}}@scope ([data-deck-batch="3"]){*{margin:0;padding:0;box-sizing:border-box}:scope{--paper:#E9E5DB;--paper-deep:#DCD6C4;--sun:#F1EE2E;--sun-soft:#F8F39B;--haze:#F0DA7C;--ink:#1B2566;--ember:#E26B4A;--serif:"Instrument Serif","Noto Serif SC",Georgia,serif;--sans:"Archivo","Noto Sans SC",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}:scope,:scope{width:100%;height:100%;margin:0;overflow:hidden;background:var(--paper)}.deck-viewport{position:absolute;inset:0;overflow:hidden;background:var(--paper)}.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--paper);overflow:hidden}.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--paper);transition:opacity .28s ease}.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}img,video,canvas,svg{max-width:100%;max-height:100%}.deck-controls{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}.nav-hint{position:absolute;left:48px;bottom:34px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink);opacity:.4;z-index:1000}.pagenum{position:absolute;right:48px;bottom:34px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--ink);opacity:.75}.sun-bloom{position:absolute;pointer-events:none;border-radius:50%}.ember-bloom{position:absolute;pointer-events:none;border-radius:50%}.micro{font-family:var(--sans);font-weight:600;font-size:14px;letter-spacing:.24em;color:var(--ink);text-transform:uppercase}.micro-cn{font-family:"Noto Sans SC",sans-serif;font-weight:600;font-size:22px;letter-spacing:.3em;color:var(--ink)}.display{font-family:var(--serif);font-weight:400;line-height:.86;letter-spacing:-.018em;color:var(--ink)}.headline{font-family:var(--serif);font-weight:400;font-size:88px;line-height:1.06;letter-spacing:-.005em;color:var(--ink)}.body{font-family:var(--sans);font-weight:400;font-size:24px;line-height:1.5;color:var(--ink)}.hairline{border:0;border-top:1px solid var(--ink);width:100%}.hairline-soft{border:0;border-top:1px solid rgba(27,37,102,.18);width:100%}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.2s!important}}#slide-4 .s4-eyebrow{position:absolute;left:110px;top:96px}#slide-4 .s4-rule{position:absolute;left:110px;right:110px;top:150px}#slide-4 .s4-figure{position:absolute;left:110px;top:250px;font-family:var(--serif);font-weight:400;font-size:340px;line-height:.84;letter-spacing:-.04em;color:var(--ink)}#slide-4 .s4-unit{position:absolute;left:110px;top:610px;font-family:"Noto Sans SC",sans-serif;font-weight:500;font-size:56px;letter-spacing:.06em;color:var(--ink)}#slide-4 .s4-sub{position:absolute;left:110px;top:706px;width:640px;font-family:"Noto Sans SC",sans-serif;font-size:26px;line-height:1.75;color:var(--ink)}#slide-4 .s4-lens{position:absolute;right:150px;top:50%;transform:translateY(-50%);width:560px;height:560px}#slide-4 .s4-caption{position:absolute;right:150px;bottom:150px;text-align:right}}@scope ([data-deck-batch="6"]){*{margin:0;padding:0;box-sizing:border-box}:scope{--paper:#E9E5DB;--paper-deep:#DCD6C4;--sun:#F1EE2E;--sun-soft:#F8F39B;--haze:#F0DA7C;--ink:#1B2566;--ember:#E26B4A;--serif:"Instrument Serif","Noto Serif SC",Georgia,serif;--sans:"Archivo","Noto Sans SC",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}:scope,:scope{width:100%;height:100%;margin:0;overflow:hidden;background:var(--paper)}.deck-viewport{position:absolute;inset:0;overflow:hidden;background:var(--paper)}.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--paper);overflow:hidden}.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--paper);transition:opacity .28s ease}.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}img,video,canvas,svg{max-width:100%;max-height:100%}.deck-controls{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}.nav-hint{position:absolute;left:48px;bottom:34px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink);opacity:.4;z-index:1000}.pagenum{position:absolute;right:48px;bottom:34px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--ink);opacity:.75}.sun-bloom{position:absolute;pointer-events:none;border-radius:50%}.ember-bloom{position:absolute;pointer-events:none;border-radius:50%}.micro{font-family:var(--sans);font-weight:600;font-size:14px;letter-spacing:.24em;color:var(--ink);text-transform:uppercase}.micro-cn{font-family:"Noto Sans SC",sans-serif;font-weight:600;font-size:22px;letter-spacing:.3em;color:var(--ink)}.display{font-family:var(--serif);font-weight:400;line-height:.86;letter-spacing:-.018em;color:var(--ink)}.headline{font-family:var(--serif);font-weight:400;font-size:88px;line-height:1.06;letter-spacing:-.005em;color:var(--ink)}.body{font-family:var(--sans);font-weight:400;font-size:24px;line-height:1.5;color:var(--ink)}.hairline{border:0;border-top:1px solid var(--ink);width:100%}.hairline-soft{border:0;border-top:1px solid rgba(27,37,102,.18);width:100%}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.2s!important}}}@scope ([data-deck-batch="7"]){*{margin:0;padding:0;box-sizing:border-box}:scope{--paper:#E9E5DB;--paper-deep:#DCD6C4;--sun:#F1EE2E;--sun-soft:#F8F39B;--haze:#F0DA7C;--ink:#1B2566;--ember:#E26B4A;--serif:"Instrument Serif","Noto Serif SC",Georgia,serif;--sans:"Archivo","Noto Sans SC",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}:scope,:scope{width:100%;height:100%;margin:0;overflow:hidden;background:var(--paper)}.deck-viewport{position:absolute;inset:0;overflow:hidden;background:var(--paper)}.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--paper);overflow:hidden}.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--paper);transition:opacity .28s ease}.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}img,video,canvas,svg{max-width:100%;max-height:100%}.deck-controls{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}.nav-hint{position:absolute;left:48px;bottom:34px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink);opacity:.4;z-index:1000}.pagenum{position:absolute;right:48px;bottom:34px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--ink);opacity:.75}.sun-bloom{position:absolute;pointer-events:none;border-radius:50%}.ember-bloom{position:absolute;pointer-events:none;border-radius:50%}.micro{font-family:var(--sans);font-weight:600;font-size:14px;letter-spacing:.24em;color:var(--ink);text-transform:uppercase}.micro-cn{font-family:"Noto Sans SC",sans-serif;font-weight:600;font-size:22px;letter-spacing:.3em;color:var(--ink)}.display{font-family:var(--serif);font-weight:400;line-height:.86;letter-spacing:-.018em;color:var(--ink)}.headline{font-family:var(--serif);font-weight:400;font-size:88px;line-height:1.06;letter-spacing:-.005em;color:var(--ink)}.body{font-family:var(--sans);font-weight:400;font-size:24px;line-height:1.5;color:var(--ink)}.hairline{border:0;border-top:1px solid var(--ink);width:100%}.hairline-soft{border:0;border-top:1px solid rgba(27,37,102,.18);width:100%}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.2s!important}}#slide-8 .s8-wrap{position:absolute;inset:0;padding:96px 110px 120px;display:flex;flex-direction:column;justify-content:space-between}#slide-8 .s8-top{display:flex;justify-content:space-between;align-items:flex-start}#slide-8 .s8-top .micro-cn{max-width:640px}#slide-8 .s8-mid{display:flex;align-items:flex-end;gap:56px}#slide-8 .s8-price{font-family:var(--serif);font-weight:400;font-size:340px;line-height:.84;letter-spacing:-.04em;color:var(--ink)}#slide-8 .s8-cur{font-family:var(--serif);font-size:150px;line-height:1;color:var(--ink);align-self:flex-start;margin-top:26px}#slide-8 .s8-unit{font-family:"Noto Sans SC",sans-serif;font-weight:500;font-size:72px;letter-spacing:.1em;color:var(--ink);align-self:flex-end;margin-bottom:34px}#slide-8 .s8-rule{width:100%;border-top:1px solid var(--ink);margin-top:8px}#slide-8 .s8-foot{display:grid;grid-template-columns:1.1fr 1fr 1.4fr 1.6fr;gap:44px}#slide-8 .s8-cell{border-top:1px solid var(--ink);padding-top:16px}#slide-8 .s8-cell .lab{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--ink);text-transform:uppercase;margin-bottom:10px}#slide-8 .s8-cell .val{font-family:"Noto Sans SC",sans-serif;font-weight:400;font-size:20px;line-height:1.5;color:var(--ink)}#slide-8 .s8-cell .num{font-family:var(--serif);font-size:44px;line-height:1;color:var(--ink);letter-spacing:-.02em}}</style></head><body><div class="atelier-export-stage"><div class="deck-document"><div class="deck-document"><div class="deck-batch" data-deck-batch="0">
+
+
+
+
+
+
+
+
+
+
+
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+
+<section class="slide active visible" data-slide-id="slide-1" data-player-page="0" id="slide-1">
+  <div class="sun-bloom" style="left:980px;top:120px;width:900px;height:820px;background:radial-gradient(circle,rgba(241,238,46,.95) 0%,rgba(241,238,46,.55) 32%,rgba(240,218,124,.2) 60%,rgba(233,229,219,0) 82%)"></div>
+  <div class="ember-bloom" style="left:-160px;bottom:-160px;width:560px;height:560px;background:radial-gradient(circle,rgba(226,107,74,.2) 0%,rgba(226,107,74,0) 70%)"></div>
+
+  
+  <div style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none">
+    <div style="position:absolute;left:1180px;top:120px;width:240px;height:270px;background:rgba(241,238,46,.42)"></div>
+    <div style="position:absolute;left:1420px;top:390px;width:240px;height:270px;background:rgba(241,238,46,.3)"></div>
+    <div style="position:absolute;left:1180px;top:660px;width:240px;height:270px;background:rgba(241,238,46,.55)"></div>
+    <div style="position:absolute;left:1660px;top:120px;width:180px;height:270px;background:rgba(241,238,46,.25)"></div>
+  </div>
+
+  <div style="position:absolute;left:76px;top:72px" class="micro">AURA · NEW PRODUCT LAUNCH</div>
+  <div style="position:absolute;right:76px;top:64px;text-align:right" class="display">2025</div>
+
+  <div style="position:absolute;left:76px;top:300px">
+    <div class="display" style="font-size:230px;line-height:.86">AURA One</div>
+    <div class="display" style="font-size:110px;font-style:italic;line-height:1.04;letter-spacing:-.005em;margin-top:18px">看见，即是答案</div>
+  </div>
+
+  <div style="position:absolute;left:76px;bottom:200px;width:760px">
+    <hr class="hairline" style="margin-bottom:26px">
+    <p class="body" style="font-size:26px;line-height:1.6">一副智能眼镜。32 克的重量，<br>把实时翻译、AI 问答与第一视角拍摄，<br>安静地放进你的视野。</p>
+  </div>
+
+  <div style="position:absolute;left:76px;right:76px;bottom:96px;display:grid;grid-template-columns:1.2fr 1.1fr 1fr 1.4fr;gap:44px">
+    <div style="border-top:1px solid var(--ink);padding-top:16px">
+      <div class="micro" style="font-size:12px;letter-spacing:.2em">重量</div>
+      <div class="body" style="font-size:20px;margin-top:8px">32 克机身</div>
+    </div>
+    <div style="border-top:1px solid var(--ink);padding-top:16px">
+      <div class="micro" style="font-size:12px;letter-spacing:.2em">续航</div>
+      <div class="body" style="font-size:20px;margin-top:8px">12 小时</div>
+    </div>
+    <div style="border-top:1px solid var(--ink);padding-top:16px">
+      <div class="micro" style="font-size:12px;letter-spacing:.2em">影像</div>
+      <div class="body" style="font-size:20px;margin-top:8px">1200 万像素</div>
+    </div>
+    <div style="border-top:1px solid var(--ink);padding-top:16px">
+      <div class="micro" style="font-size:12px;letter-spacing:.2em">售价</div>
+      <div class="body" style="font-size:20px;margin-top:8px">1999 元</div>
+    </div>
+  </div>
+
+  <div class="pagenum">01 / 08</div>
+</section>
+
+
+<section class="slide" data-slide-id="slide-2" data-player-page="1" data-player-hidden="" id="slide-2">
+  <div class="sun-bloom" style="left:1050px;top:180px;width:760px;height:700px;background:radial-gradient(circle,rgba(241,238,46,.9) 0%,rgba(241,238,46,.5) 34%,rgba(240,218,124,.18) 62%,rgba(233,229,219,0) 82%)"></div>
+
+  <div style="position:absolute;left:76px;top:72px" class="micro">01 — 重量</div>
+  <hr class="hairline" style="position:absolute;left:76px;right:76px;top:120px">
+
+  <div style="position:absolute;left:76px;top:250px;width:820px">
+    <div class="display" style="font-size:300px;line-height:.84;letter-spacing:-.04em">32</div>
+    <div class="display" style="font-size:96px;letter-spacing:-.01em;margin-top:4px">克</div>
+    <hr class="hairline" style="width:420px;margin:34px 0 26px">
+    <p class="body" style="font-size:26px;line-height:1.65">轻到几乎无感。<br>全天佩戴，颈部没有负担。</p>
+  </div>
+
+  
+  <svg style="position:absolute;left:940px;top:300px;width:840px" viewBox="0 0 840 340" fill="none">
+    <path d="M40 150 h180 a30 30 0 0 1 30 30 v40 a70 70 0 0 1 -70 70 h-90 a70 70 0 0 1 -70 -70 v-40 a30 30 0 0 1 30 -30 z" stroke="#1B2566" stroke-width="1.5"></path>
+    <path d="M590 150 h180 a30 30 0 0 1 30 30 v40 a70 70 0 0 1 -70 70 h-90 a70 70 0 0 1 -70 -70 v-40 a30 30 0 0 1 30 -30 z" stroke="#1B2566" stroke-width="1.5"></path>
+    <path d="M250 185 q170 -46 340 0" stroke="#1B2566" stroke-width="1.5"></path>
+    <path d="M40 195 q-30 8 -34 40" stroke="#1B2566" stroke-width="1.5"></path>
+    <path d="M800 195 q30 8 34 40" stroke="#1B2566" stroke-width="1.5"></path>
+    <circle cx="420" cy="255" r="7" fill="#1B2566"></circle>
+    <path d="M120 240 h600" stroke="#1B2566" stroke-width="1" stroke-dasharray="4 8" opacity=".45"></path>
+  </svg>
+
+  <div style="position:absolute;left:940px;bottom:210px;width:840px">
+    <hr class="hairline" style="margin-bottom:20px">
+    <div style="display:flex;gap:56px">
+      <div><div class="micro" style="font-size:12px">机身</div><div class="body" style="font-size:22px;margin-top:6px">32 g</div></div>
+      <div><div class="micro" style="font-size:12px">佩戴</div><div class="body" style="font-size:22px;margin-top:6px">全天无感</div></div>
+      <div><div class="micro" style="font-size:12px">结构</div><div class="body" style="font-size:22px;margin-top:6px">一体镜架</div></div>
+    </div>
+  </div>
+
+  <div class="pagenum">02 / 08</div>
+</section>
+
+
+<section class="slide" data-slide-id="slide-3" data-player-page="2" data-player-hidden="" id="slide-3">
+  <div class="sun-bloom" style="left:-180px;top:240px;width:820px;height:760px;background:radial-gradient(circle,rgba(241,238,46,.85) 0%,rgba(241,238,46,.45) 36%,rgba(240,218,124,.16) 64%,rgba(233,229,219,0) 84%)"></div>
+  <div class="ember-bloom" style="right:-140px;top:-120px;width:520px;height:520px;background:radial-gradient(circle,rgba(226,107,74,.2) 0%,rgba(226,107,74,0) 70%)"></div>
+
+  <div style="position:absolute;left:76px;top:72px" class="micro">02 — 续航</div>
+  <hr class="hairline" style="position:absolute;left:76px;right:76px;top:120px">
+
+  <div style="position:absolute;right:76px;top:210px;text-align:right;width:900px">
+    <div class="display" style="font-size:330px;line-height:.84;letter-spacing:-.04em">12</div>
+    <div class="display" style="font-size:110px;letter-spacing:-.01em;margin-top:6px">小时续航</div>
+  </div>
+
+  <div style="position:absolute;left:76px;top:300px;width:640px">
+    <p class="body" style="font-size:28px;line-height:1.6">从清晨到深夜，<br>一次充电，陪你走完一整天。</p>
+  </div>
+
+  
+  <div style="position:absolute;left:76px;bottom:220px;width:1768px">
+    <hr class="hairline" style="margin-bottom:0">
+    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:0;margin-top:0">
+      <div style="border-left:1px solid rgba(27,37,102,.18);padding:18px 0 0 18px"><div class="micro" style="font-size:12px">08:00</div></div>
+      <div style="border-left:1px solid rgba(27,37,102,.18);padding:18px 0 0 18px"><div class="micro" style="font-size:12px">10:00</div></div>
+      <div style="border-left:1px solid rgba(27,37,102,.18);padding:18px 0 0 18px"><div class="micro" style="font-size:12px">12:00</div></div>
+      <div style="border-left:1px solid rgba(27,37,102,.18);padding:18px 0 0 18px"><div class="micro" style="font-size:12px">14:00</div></div>
+      <div style="border-left:1px solid rgba(27,37,102,.18);padding:18px 0 0 18px"><div class="micro" style="font-size:12px">16:00</div></div>
+      <div style="border-left:1px solid rgba(27,37,102,.18);padding:18px 0 0 18px"><div class="micro" style="font-size:12px">18:00</div></div>
+      <div style="border-left:1px solid rgba(27,37,102,.18);padding:18px 0 0 18px"><div class="micro" style="font-size:12px">20:00</div></div>
+    </div>
+    <div style="position:relative;height:26px;margin-top:2px">
+      <div style="position:absolute;left:0;top:0;width:100%;height:22px;background:var(--sun);border:1px solid var(--ink)"></div>
+    </div>
+    <div class="body" style="font-size:20px;margin-top:14px">08:00 — 20:00 · 连续 12 小时</div>
+  </div>
+
+  <div class="pagenum">03 / 08</div>
+</section>
+
+</main>
+</div>
+<div class="nav-hint">← / → · space</div>
+
+
+</div><div class="deck-batch" data-deck-batch="3">
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+
+<section class="slide" data-slide-id="slide-4" aria-label="1200 万像素" data-player-page="3" data-player-hidden="" id="slide-4">
+  <div class="sun-bloom" style="width:900px;height:900px;right:-220px;top:-260px;background:radial-gradient(circle,rgba(241,238,46,.95) 0%,rgba(248,243,155,.55) 34%,rgba(240,218,124,.22) 58%,rgba(233,229,219,0) 76%)"></div>
+  <div class="ember-bloom" style="width:520px;height:520px;left:-160px;bottom:-180px;opacity:.18;background:radial-gradient(circle,rgba(226,107,74,1) 0%,rgba(226,107,74,0) 70%)"></div>
+
+  <div class="micro s4-eyebrow" style="font-family:&quot;Noto Sans SC&quot;,sans-serif;letter-spacing:.3em;font-size:20px">第一视角拍摄</div>
+  <hr class="hairline s4-rule">
+
+  <div class="s4-figure">1200</div>
+  <div class="s4-unit">万像素 · 第一视角记录</div>
+  <p class="s4-sub">所见即所拍。抬眼即成片，画面与视线同框。</p>
+
+  
+  <svg class="s4-lens" viewBox="0 0 560 560" fill="none" aria-hidden="true">
+    <circle cx="280" cy="280" r="272" stroke="#1B2566" stroke-width="1"></circle>
+    <circle cx="280" cy="280" r="238" stroke="#1B2566" stroke-width="1" stroke-dasharray="2 7"></circle>
+    <circle cx="280" cy="280" r="196" stroke="#1B2566" stroke-width="1"></circle>
+    <circle cx="280" cy="280" r="152" fill="#F1EE2E" fill-opacity=".55"></circle>
+    <circle cx="280" cy="280" r="152" stroke="#1B2566" stroke-width="1"></circle>
+    
+    <path d="M280 128 A152 152 0 0 1 411 204 L280 280 Z" fill="#1B2566" fill-opacity=".14"></path>
+    <path d="M411 204 A152 152 0 0 1 411 356 L280 280 Z" fill="#1B2566" fill-opacity=".08"></path>
+    <path d="M411 356 A152 152 0 0 1 280 432 L280 280 Z" fill="#1B2566" fill-opacity=".14"></path>
+    <path d="M280 432 A152 152 0 0 1 149 356 L280 280 Z" fill="#1B2566" fill-opacity=".08"></path>
+    <path d="M149 356 A152 152 0 0 1 149 204 L280 280 Z" fill="#1B2566" fill-opacity=".14"></path>
+    <path d="M149 204 A152 152 0 0 1 280 128 L280 280 Z" fill="#1B2566" fill-opacity=".08"></path>
+    <circle cx="280" cy="280" r="152" stroke="#1B2566" stroke-width="1"></circle>
+    <circle cx="280" cy="280" r="64" fill="#E9E5DB" stroke="#1B2566" stroke-width="1"></circle>
+    <circle cx="280" cy="280" r="26" fill="#1B2566"></circle>
+    
+    <line x1="280" y1="8" x2="280" y2="34" stroke="#1B2566" stroke-width="1"></line>
+    <line x1="280" y1="526" x2="280" y2="552" stroke="#1B2566" stroke-width="1"></line>
+    <line x1="8" y1="280" x2="34" y2="280" stroke="#1B2566" stroke-width="1"></line>
+    <line x1="526" y1="280" x2="552" y2="280" stroke="#1B2566" stroke-width="1"></line>
+    <text x="280" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" fill="#1B2566" letter-spacing="2">12MP</text>
+  </svg>
+
+  <div class="micro" style="position:absolute;right:150px;bottom:150px;text-align:right;font-family:&quot;Noto Sans SC&quot;,sans-serif;letter-spacing:.26em;font-size:18px">第一视角 · 所见即所拍</div>
+  <div class="pagenum">04 / 08</div>
+</section>
+
+
+<section class="slide" data-slide-id="slide-5" aria-label="实时翻译" data-player-page="4" data-player-hidden="" id="slide-5">
+  <div class="sun-bloom" style="width:840px;height:840px;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(241,238,46,.92) 0%,rgba(248,243,155,.5) 36%,rgba(240,218,124,.2) 60%,rgba(233,229,219,0) 78%)"></div>
+
+  <div class="micro" style="position:absolute;left:110px;top:96px;font-family:&quot;Noto Sans SC&quot;,sans-serif;letter-spacing:.3em;font-size:20px">实时翻译</div>
+  <hr class="hairline" style="position:absolute;left:110px;right:110px;top:150px">
+
+  
+  <div style="position:absolute;left:130px;top:300px;width:640px">
+    <div class="micro" style="font-size:13px;letter-spacing:.3em;opacity:.7">SOURCE</div>
+    <div style="font-family:&quot;Noto Sans SC&quot;,sans-serif;font-weight:500;font-size:76px;line-height:1.3;color:var(--ink);margin-top:34px;letter-spacing:.02em">你好，<br>很高兴见到你</div>
+    <hr class="hairline-soft" style="margin-top:52px">
+    <div class="mono" style="font-family:var(--mono);font-size:15px;letter-spacing:.14em;color:var(--ink);opacity:.75;margin-top:22px">ZH — 中文</div>
+  </div>
+
+  
+  <svg style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:220px;height:220px" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+    <circle cx="110" cy="110" r="104" stroke="#1B2566" stroke-width="1"></circle>
+    <circle cx="110" cy="110" r="72" stroke="#1B2566" stroke-width="1" stroke-dasharray="3 7"></circle>
+    <line x1="46" y1="110" x2="168" y2="110" stroke="#1B2566" stroke-width="1"></line>
+    <path d="M150 96 L170 110 L150 124" stroke="#1B2566" stroke-width="1" fill="none"></path>
+    <circle cx="110" cy="110" r="7" fill="#1B2566"></circle>
+  </svg>
+
+  
+  <div style="position:absolute;right:130px;top:300px;width:640px;text-align:right">
+    <div class="micro" style="font-size:13px;letter-spacing:.3em;opacity:.7">LIVE</div>
+    <div style="font-family:&quot;Instrument Serif&quot;,Georgia,serif;font-weight:400;font-size:82px;line-height:1.1;letter-spacing:-.01em;color:var(--ink);margin-top:34px">Hello,<br><span style="font-style:italic">nice to meet you</span></div>
+    <hr class="hairline-soft" style="margin-top:52px">
+    <div style="font-family:var(--mono);font-size:15px;letter-spacing:.14em;color:var(--ink);opacity:.75;margin-top:22px">EN — 英文</div>
+  </div>
+
+  <div class="headline" style="position:absolute;left:0;right:0;bottom:118px;text-align:center;font-size:52px">语言不再是一道门槛</div>
+  <div class="pagenum">05 / 08</div>
+</section>
+
+
+<section class="slide" data-slide-id="slide-6" aria-label="AI 问答" data-player-page="5" data-player-hidden="" id="slide-6">
+  <div class="sun-bloom" style="width:980px;height:980px;right:-240px;bottom:-320px;background:radial-gradient(circle,rgba(241,238,46,.9) 0%,rgba(248,243,155,.5) 34%,rgba(240,218,124,.2) 58%,rgba(233,229,219,0) 76%)"></div>
+  <div class="ember-bloom" style="width:460px;height:460px;right:180px;top:-140px;opacity:.16;background:radial-gradient(circle,rgba(226,107,74,1) 0%,rgba(226,107,74,0) 70%)"></div>
+
+  <div class="micro" style="position:absolute;left:110px;top:96px;font-family:&quot;Noto Sans SC&quot;,sans-serif;letter-spacing:.3em;font-size:20px">AI 问答</div>
+  <hr class="hairline" style="position:absolute;left:110px;right:110px;top:150px">
+
+  <div class="display" style="position:absolute;left:110px;top:236px;font-size:210px">问</div>
+
+  
+  <svg style="position:absolute;left:520px;top:300px;width:120px;height:420px" viewBox="0 0 120 420" fill="none" aria-hidden="true">
+    <line x1="10" y1="40" x2="110" y2="40" stroke="#1B2566" stroke-width="1"></line>
+    <line x1="10" y1="40" x2="10" y2="380" stroke="#1B2566" stroke-width="1" stroke-dasharray="3 7"></line>
+    <line x1="10" y1="380" x2="110" y2="380" stroke="#1B2566" stroke-width="1"></line>
+    <circle cx="10" cy="40" r="5" fill="#1B2566"></circle>
+    <circle cx="10" cy="380" r="5" fill="#1B2566"></circle>
+  </svg>
+
+  <div style="position:absolute;left:690px;top:274px;width:1060px">
+    <div class="micro" style="font-size:13px;letter-spacing:.3em;opacity:.7">你问</div>
+    <div style="font-family:&quot;Noto Sans SC&quot;,sans-serif;font-weight:500;font-size:54px;line-height:1.35;color:var(--ink);margin-top:22px">「眼前这栋建筑是什么风格？」</div>
+    <hr class="hairline-soft" style="margin-top:64px">
+    <div class="micro" style="font-size:13px;letter-spacing:.3em;opacity:.7;margin-top:44px">AURA 答</div>
+    <div style="font-family:&quot;Instrument Serif&quot;,&quot;Noto Serif SC&quot;,serif;font-weight:400;font-size:56px;line-height:1.3;color:var(--ink);margin-top:20px">它属于现代主义，<span style="font-style:italic">简洁的立面与大面积采光</span>是其标志。</div>
+  </div>
+
+  <div class="headline" style="position:absolute;left:110px;bottom:130px;font-size:56px">看见即可提问，答案即时浮现</div>
+  <div class="pagenum">06 / 08</div>
+</section>
+
+</main>
+</div>
+
+
+</div><div class="deck-batch" data-deck-batch="6">
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+
+<section class="slide" id="slide-7" data-slide-id="slide-7" aria-label="第一视角拍摄" data-player-page="6" data-player-hidden="">
+
+  
+  <div class="sun-bloom" style="width:1180px;height:1060px;right:-240px;top:-300px;background:radial-gradient(circle at 50% 50%,rgba(241,238,46,.95) 0%,rgba(241,238,46,.55) 34%,rgba(240,218,124,.22) 58%,rgba(233,229,219,0) 76%)"></div>
+  <div class="ember-bloom" style="width:560px;height:520px;left:-160px;bottom:-180px;background:radial-gradient(circle,rgba(226,107,74,.20) 0%,rgba(226,107,74,0) 70%)"></div>
+
+  
+  <header style="position:absolute;left:76px;top:70px;right:76px;display:flex;justify-content:space-between;align-items:baseline">
+    <span class="micro-cn">第一视角拍摄</span>
+    <span class="micro" style="font-size:13px">AURA ONE · 07</span>
+  </header>
+  <hr class="hairline" style="position:absolute;left:76px;top:126px;width:1768px">
+
+  
+  <div style="position:absolute;left:76px;top:196px;width:900px;height:700px">
+    
+    <div style="position:absolute;inset:0;border:1px solid var(--ink)">
+      
+      <div style="position:absolute;left:0;top:0;width:44px;height:44px;border-left:3px solid var(--ink);border-top:3px solid var(--ink)"></div>
+      <div style="position:absolute;right:0;top:0;width:44px;height:44px;border-right:3px solid var(--ink);border-top:3px solid var(--ink)"></div>
+      <div style="position:absolute;left:0;bottom:0;width:44px;height:44px;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink)"></div>
+      <div style="position:absolute;right:0;bottom:0;width:44px;height:44px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink)"></div>
+
+      
+      <div style="position:absolute;left:50%;top:50%;width:1px;height:56px;background:var(--ink);transform:translate(-50%,-50%)"></div>
+      <div style="position:absolute;left:50%;top:50%;width:56px;height:1px;background:var(--ink);transform:translate(-50%,-50%)"></div>
+
+      
+      <div style="position:absolute;left:34px;top:30px;display:flex;align-items:center;gap:12px">
+        <span style="width:16px;height:16px;border-radius:50%;background:var(--ember);display:block"></span>
+        <span style="font-family:var(--mono);font-size:15px;letter-spacing:.14em;color:var(--ink)">REC</span>
+      </div>
+      <div style="position:absolute;right:34px;top:30px;font-family:var(--mono);font-size:15px;letter-spacing:.1em;color:var(--ink)">00:00:12</div>
+
+      
+      <div style="position:absolute;left:34px;bottom:28px;font-family:var(--mono);font-size:14px;letter-spacing:.1em;color:var(--ink);opacity:.85">FOV 92° · 1ST PERSON</div>
+      <div style="position:absolute;right:34px;bottom:28px;font-family:var(--mono);font-size:14px;letter-spacing:.1em;color:var(--ink);opacity:.85">AURA OPTICS</div>
+
+      
+      <div style="position:absolute;left:0;right:0;top:58%;height:1px;background:rgba(27,37,102,.35)"></div>
+      <div style="position:absolute;left:14%;top:58%;width:1px;height:42%;background:rgba(27,37,102,.18)"></div>
+      <div style="position:absolute;right:14%;top:58%;width:1px;height:42%;background:rgba(27,37,102,.18)"></div>
+      
+      <div style="position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:150px;height:150px;border:1px solid rgba(27,37,102,.5)"></div>
+      <div style="position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:96px;height:96px;background:rgba(241,238,46,.55);border:1px solid var(--ink)"></div>
+    </div>
+
+    <p class="body" style="position:absolute;left:0;bottom:-74px;width:820px;font-size:21px;line-height:1.55;color:var(--ink)">
+      所见即所录。眼镜即摄影机，第一视角画面无需掏出设备。
+    </p>
+  </div>
+
+  
+  <div style="position:absolute;right:76px;top:220px;width:760px;text-align:right">
+    <span class="micro" style="display:block;margin-bottom:34px">Point of View</span>
+    <h2 class="display" style="font-size:172px">第一视角<br>拍摄</h2>
+    <hr class="hairline" style="margin-top:56px">
+    <p class="body" style="margin-top:34px;font-size:25px;line-height:1.6">
+      记录你真正看到的世界。<br>双手自由，画面稳定。
+    </p>
+  </div>
+
+  
+  <div style="position:absolute;left:76px;bottom:74px;display:flex;gap:44px;align-items:baseline">
+    <span class="micro" style="font-size:13px">Hands Free</span>
+    <span class="micro" style="font-size:13px;opacity:.6">First Person</span>
+    <span class="micro" style="font-size:13px;opacity:.6">Live Capture</span>
+  </div>
+
+  <div class="pagenum">07 / 08</div>
+</section>
+
+</main>
+</div>
+
+<div class="nav-hint">← / → · space</div>
+
+
+</div><div class="deck-batch" data-deck-batch="7">
+
+
+
+
+
+
+
+
+
+
+
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+
+<section class="slide" data-slide-id="slide-8" data-player-page="7" data-player-hidden="" id="slide-8">
+  <div class="sun-bloom" style="width:1100px;height:900px;right:-180px;top:-260px;background:radial-gradient(closest-side,rgba(241,238,46,.92) 0%,rgba(241,238,46,.55) 34%,rgba(240,218,124,.22) 62%,rgba(233,229,219,0) 88%)"></div>
+  <div class="ember-bloom" style="width:620px;height:620px;left:-200px;bottom:-220px;background:radial-gradient(closest-side,rgba(226,107,74,.20) 0%,rgba(226,107,74,.10) 45%,rgba(233,229,219,0) 78%)"></div>
+
+  <div class="s8-wrap">
+    <div class="s8-top">
+      <div>
+        <div class="micro-cn">AURA ONE</div>
+        <div class="micro" style="margin-top:14px">Smart Glasses · 2024</div>
+      </div>
+      <div style="text-align:right">
+        <div class="micro-cn">售价公布</div>
+        <div class="micro" style="margin-top:14px">Suggested Retail</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="s8-mid">
+        <span class="s8-cur">¥</span>
+        <span class="s8-price">1999</span>
+        <span class="s8-unit">元</span>
+      </div>
+      <div class="s8-rule"></div>
+    </div>
+
+    <div class="s8-foot">
+      <div class="s8-cell">
+        <div class="lab">Weight</div>
+        <div class="num">32<span style="font-family:var(--sans);font-size:18px;font-weight:600;letter-spacing:.1em"> G</span></div>
+      </div>
+      <div class="s8-cell">
+        <div class="lab">Battery</div>
+        <div class="num">12<span style="font-family:var(--sans);font-size:18px;font-weight:600;letter-spacing:.1em"> H</span></div>
+      </div>
+      <div class="s8-cell">
+        <div class="lab">Camera</div>
+        <div class="num">12<span style="font-family:var(--sans);font-size:18px;font-weight:600;letter-spacing:.1em"> MP</span></div>
+      </div>
+      <div class="s8-cell">
+        <div class="lab">Now Available</div>
+        <div class="val">实时翻译 · AI 问答<br>第一视角拍摄</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pagenum">08 / 08</div>
+</section>
+
+</main>
+</div>
+<div class="nav-hint">← / → · space</div>
+
+</div></div></div></div><script>function normalizeCanvas(page,stop){
+  for(let el=page?.parentElement;el && el!==stop;el=el.parentElement){
+    const c=getComputedStyle(el);
+    if(el.offsetWidth>=1800 && el.offsetWidth<=2000 && el.offsetHeight>=1000 && el.offsetHeight<=1120 && c.transform!=='none'){
+      for(const [k,v] of Object.entries({transform:'none',left:'0',top:'0',margin:'0',position:'relative'}))el.style.setProperty(k,v,'important');
+    }
+  }
+};const pages=[...document.querySelectorAll('[data-player-page]')];normalizeCanvas(pages[0],document.querySelector('.atelier-export-stage'));let i=0;function show(n){i=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,j)=>{p.toggleAttribute('data-player-hidden',j!==i);p.classList.toggle('active',j===i);p.classList.toggle('visible',j===i)});document.querySelectorAll('[data-deck-batch]').forEach(b=>b.toggleAttribute('data-batch-hidden',!b.contains(pages[i])));normalizeCanvas(pages[i],document.querySelector('.atelier-export-stage'));resize()}function resize(){const s=Math.min(innerWidth/1920,innerHeight/1080);document.querySelector('.atelier-export-stage').style.transform='translate(-50%,-50%) scale('+s+')'}addEventListener('resize',resize);addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(i+1);if(e.key==='ArrowLeft')show(i-1)});document.addEventListener('click',()=>show(i+1));show(0);</script></body></html>

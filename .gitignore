@@ -1,0 +1,10 @@
+node_modules/
+.dev-tools/
+bundle/
+.anna/
+.env
+.env.*
+*.log
+test-results/
+playwright-report/
+
