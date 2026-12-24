@@ -15,6 +15,7 @@ let transport,repo,players=[],mainPlayer,run=0;
 let lastView='';
 function generationKey(){return JSON.stringify([state.plan?.engine,state.style,state.brief,state.plan]);}
 const icon=(name)=>({spark:'✦',arrow:'→',back:'←',plus:'＋',download:'↓',play:'▶',check:'✓',folder:'▤'}[name]||name);
+const displayReason=s=>String(s||'').replace(/professional/gi,'专业模式').replace(/creative/gi,'创意模式').replace(/\b(?:LLM|AI Agent)\b/gi,m=>m==='LLM'?'AI':m);
 function destroy(){players.forEach(p=>p.destroy());players=[];mainPlayer=null;}
 function mount(el,html,cb){const p=new Player(el,html,cb);players.push(p);return p;}
 function button(label,action,cls='primary',extra=''){return '<button class="'+cls+'" data-action="'+action+'" '+extra+'>'+label+'</button>';}
@@ -41,12 +42,12 @@ function render(){
   document.querySelector('#lang').onchange=e=>b.language=e.target.value;
   document.querySelector('#attachment').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>100000){state.error='参考文本不能超过 100 KB';render();return;}b.attachment=await f.text();b.attachmentName=f.name;document.querySelector('#filename').textContent=f.name;};
  } else if(state.view==='outline'){
-  shell(steps(1)+'<section class="panel wide"><div class="sectionhead"><div><span class="eyebrow">02 / OUTLINE</span><h2>编辑演示大纲</h2></div><span class="tag">'+(state.plan.engine==='professional'?'专业模式':'创意模式')+'</span></div><p class="muted">'+esc(state.plan.reason)+'</p><label>作品标题<input id="title" value="'+esc(state.plan.title)+'"></label><div class="outline-list">'+state.plan.slides.map((s,i)=>'<div class="outline-row"><span class="number">'+String(i+1).padStart(2,'0')+'</span><div><input data-title="'+i+'" value="'+esc(s.title)+'"><textarea data-points="'+i+'">'+esc(s.points.join('\n'))+'</textarea></div><div class="rowtools">'+button('↑','up','secondary','data-i="'+i+'"')+button('↓','down','secondary','data-i="'+i+'"')+button('删除','remove','secondary','data-i="'+i+'"')+'</div></div>').join('')+'</div>'+button('＋ 添加页面','add','secondary')+'<div class="actions">'+button('返回','home','secondary')+button('生成风格预览 →','styles')+'</div></section>');
+  shell(steps(1)+'<section class="panel wide"><div class="sectionhead"><div><span class="eyebrow">02 / OUTLINE</span><h2>编辑演示大纲</h2></div><span class="tag">'+(state.plan.engine==='professional'?'专业模式':'创意模式')+'</span></div><p class="muted">'+esc(displayReason(state.plan.reason))+'</p><label>作品标题<input id="title" value="'+esc(state.plan.title)+'"></label><div class="outline-list">'+state.plan.slides.map((s,i)=>'<div class="outline-row"><span class="number">'+String(i+1).padStart(2,'0')+'</span><div><input data-title="'+i+'" value="'+esc(s.title)+'"><textarea data-points="'+i+'">'+esc(s.points.join('\n'))+'</textarea></div><div class="rowtools">'+button('↑','up','secondary','data-i="'+i+'"')+button('↓','down','secondary','data-i="'+i+'"')+button('删除','remove','secondary','data-i="'+i+'"')+'</div></div>').join('')+'</div>'+button('＋ 添加页面','add','secondary')+'<div class="actions">'+button('返回','home','secondary')+button('生成风格预览 →','styles')+'</div></section>');
   document.querySelector('#title').oninput=e=>state.plan.title=e.target.value;
   document.querySelectorAll('[data-title]').forEach(e=>e.oninput=()=>state.plan.slides[+e.dataset.title].title=e.value);
   document.querySelectorAll('[data-points]').forEach(e=>e.oninput=()=>state.plan.slides[+e.dataset.points].points=e.value.split('\n').filter(Boolean));
  } else if(state.view==='styles'){
-  shell(steps(2)+'<section class="panel wide"><span class="eyebrow">03 / ART DIRECTION</span><h2>选择视觉风格</h2><p class="muted">预览使用当前大纲的真实标题和内容。</p><div class="stylegrid">'+state.styles.map((s,i)=>'<button class="stylecard '+(state.style===s.id?'chosen':'')+'" data-style="'+i+'"><div class="previewhost" id="preview'+i+'"></div><strong>'+esc(s.label)+'</strong><small>'+(state.style===s.id?'已选择':'选择此风格')+'</small></button>').join('')+'</div><div class="actions">'+button('返回大纲','outlineBack','secondary')+button('生成完整演示 →','generate','primary',state.style?'':'disabled')+'</div></section>');
+  shell(steps(2)+'<section class="panel wide"><span class="eyebrow">03 / ART DIRECTION</span><h2>选择视觉风格</h2><p class="muted">'+(state.styles.some(s=>s.previewKind==='study')?'下方为结合当前内容的风格示意，生成后 AI 会完成每页设计。':'预览使用当前大纲的真实标题和内容。')+'</p><div class="stylegrid">'+state.styles.map((s,i)=>'<button class="stylecard '+(state.style===s.id?'chosen':'')+'" data-style="'+i+'"><div class="previewhost" id="preview'+i+'"></div><strong>'+esc(s.label)+'</strong><small>'+(state.style===s.id?'已选择':'选择此风格')+'</small></button>').join('')+'</div><div class="actions">'+button('返回大纲','outlineBack','secondary')+button('生成完整演示 →','generate','primary',state.style?'':'disabled')+'</div></section>');
   state.styles.forEach((s,i)=>{if(s.html)mount(document.querySelector('#preview'+i),s.html);else document.querySelector('#preview'+i).textContent='风格规范 · '+s.label;});
   if(state.checkpoint?.key===generationKey()){
     document.querySelector('[data-action="generate"]').textContent='继续生成 · 已完成 '+state.checkpoint.data.next+' 页 →';
@@ -76,7 +77,17 @@ function render(){
  }
 }
 function showQA(){if(!mainPlayer)return;const issues=mainPlayer.inspect();document.querySelector('#qa').textContent=issues.length?'当前页检查 · '+issues.join('，'):'当前页基础检查通过。请人工核对视觉与事实。';}
-function fail(e){state.error=e?.message||String(e);state.busy='';render();}
+function fail(e){
+ const message=String(e?.message||e),stage=state.busy;
+ console.warn('操作未完成',stage,message);
+ if(/额度|quota|balance|insufficient|余额/i.test(message))state.error='Anna 额度不足或暂不可用，请检查账户额度后重试。';
+ else if(/网络|network|fetch|timeout|超时|连接/i.test(message))state.error='暂时无法连接服务，请检查网络后重试。已编辑的内容会保留。';
+ else if(/截断|未完整|maxTokens/i.test(message))state.error='这次生成的内容太长，未能完整返回。请重试，或减少页数。已完成的生成批次会保留在当前会话。';
+ else if(/JSON|格式|页数与要求不符|页数无效/i.test(message))state.error='AI 返回的内容格式不完整，请重试。当前编辑内容已保留。';
+ else if(/权限|permission|unauthorized|forbidden|401|403/i.test(message))state.error='当前账号无法完成此操作，请检查 Anna 登录和权限。';
+ else state.error=(stage||'操作')+'未完成，请重试。已编辑的内容会保留。';
+ state.busy='';render();
+}
 async function task(label,fn){const id=++run;state.busy=label;state.error='';state.notice='';render();try{const apply=await fn();if(id!==run)return;state.busy='';if(apply)await apply();render();}catch(e){if(id===run)fail(e);}}
 async function persist(){await repo.save(state.deck);state.notice='作品已保存';}
 async function action(a,el){

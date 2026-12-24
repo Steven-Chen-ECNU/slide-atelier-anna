@@ -54,13 +54,16 @@ node tests/security.mjs
 node tests/formats.mjs
 node tests/checkpoint.mjs
 node tests/quality.mjs
+node tests/previews.mjs
 ~~~
 
 浏览器测试需要运行 Vite 于 127.0.0.1:5179，并安装 Edge 或通过 BROWSER_PATH 指定 Chromium。真实调用须显式设置 RUN_REAL_ANNA=1，测试脚本默认拒绝计费调用。详见 docs/validation.md。examples/ 含两份真实生成后经本地播放器规范化的 HTML，可离线打开，用左右键翻页。PDF 和图片型 PPTX 在浏览器内逐页截图生成。PPTX 内的文字和图形以整页图片保存。
 
 ## 安全与限制
 
-预览使用 Shadow DOM 隔离样式，并对 HTML、CSS、SVG 做净化。禁用模型脚本、外部网络和未经审核的活动内容，保留安全的 CSS 动画。浏览器需支持 CSS @scope。平台沙箱的下载与全屏行为需在真实安装环境验证。生成质量仍依赖所选 Anna 模型，复杂图表、事实、重叠和字体需要人工复核。基础几何检查无法替代完整视觉验收。资源仅支持参考文本和 HTML 导入。支持 HTML、PDF 和图片型 PPTX。原生可编辑 PPTX 尚未实现。导出依赖浏览器对 SVG foreignObject 和画布的支持，字体以当前设备实际可用字体为准。
+专业模式的风格选择使用结合当前大纲的本地示意。创意模式的 AI 预览若输出不完整，会自动显示本地风格示意。最终幻灯片仍由 Anna AI 根据所选规范生成。
+
+预览使用 Shadow DOM 隔离样式，并对 HTML、CSS、SVG 做净化。禁用模型脚本、外部网络和未经审核的活动内容，保留安全的 CSS 动画。浏览器需支持 CSS @scope。平台沙箱的下载与全屏行为需在真实安装环境验证。生成质量仍依赖所选 Anna 模型，复杂图表、事实、重叠和字体需要人工复核。基础几何检查无法替代完整视觉验收。参考资料支持 TXT、Markdown 和 CSV。支持 HTML、PDF 和图片型 PPTX。原生可编辑 PPTX 尚未实现。导出依赖浏览器对 SVG foreignObject 和画布的支持，字体以当前设备实际可用字体为准。
 
 ## 来源
 
