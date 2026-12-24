@@ -37,3 +37,9 @@ node tests/export-review.mjs
 ## 发布状态
 
 Slide Atelier，Slug anna-slides-studio。版本 0.1.0 曾提交审核。后续代码修复了修改页面的背景色保留和撤销行为，需以最新提交的版本为准。
+
+## 文件导出
+
+Edge 本地测试通过 HTML、PDF 和图片型 PPTX 下载。AURA One 样例的 PDF 为 8 页，PPTX 包含 8 张整页 PNG。已检查导出的首张图片。PPTX 中的文本和图形以图片形式保存。
+
+Anna 官方本地宿主中也已验证 PDF 和 PPTX 下载。生产依赖 npm audit 通过。为避免 image-size 的已知漏洞，锁定到 2.4.0 并通过浏览器导出回归。

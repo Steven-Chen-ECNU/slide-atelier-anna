@@ -57,6 +57,7 @@ function render(){
   const d=state.deck;
   shell(steps(3)+'<section class="panel wide editor"><div class="sectionhead"><div><span class="eyebrow">04 / PRESENTATION</span><h2>'+esc(d.plan.title)+'</h2></div><span class="tag">'+(d.engine==='professional'?'专业模式':'创意模式')+'</span></div><div id="stage" class="stagehost"></div><div class="playbar">'+button('←','prev','secondary')+'<span id="counter"></span>'+button('→','next','secondary')+'<span class="spacer"></span>'+button('▶ 演示','present','secondary')+button('↓ HTML','download','secondary')+button('保存','save','secondary')+'</div><div id="qa" class="qa"></div><label for="instruction">修改当前页</label><div class="revise"><input id="instruction" placeholder="例如，减少文字，突出关键数字"><button class="primary" data-action="revise">AI 修改</button></div><div class="actions">'+button('新建作品','home','secondary')+button('我的作品','history','secondary')+'</div></section>');
   mainPlayer=mount(document.querySelector('#stage'),d.html,(i,n)=>{state.page=i;document.querySelector('#counter').textContent=(i+1)+' / '+n;});mainPlayer.go(state.page);
+  document.querySelector('[data-action="download"]').insertAdjacentHTML('afterend',button('↓ PDF','pdf','secondary')+button('↓ PPTX · 图片','pptx','secondary'));
   showQA();
   const calls=transport.calls||[], known=calls.filter(c=>Number.isFinite(c.quota));
   const details=document.createElement('details');details.className='usage';
@@ -124,6 +125,17 @@ async function action(a,el){
  if(a==='present'){try{await document.querySelector('#stage').requestFullscreen();}catch{state.notice='宿主未允许全屏，可在当前窗口播放。';render();}return;}
  if(a==='download'){
   const blob=new Blob([exportHTML(state.deck.html)],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=state.deck.plan.title.replace(/[\\/:*?"<>|]/g,'_').slice(0,70)+'.html';link.click();setTimeout(()=>URL.revokeObjectURL(url),5000);return;
+ }
+ if(a==='pdf'||a==='pptx'){
+  const d=state.deck;
+  return task('准备导出 '+a.toUpperCase(),async()=>{
+    const token=run;
+    const {exportDocument,downloadBlob}=await import('./export-formats.js');
+    const blob=await exportDocument(d.html,a,{shouldContinue:()=>run===token,onProgress:(i,n)=>{
+      const label=document.querySelector('.busybox strong');if(label)label.textContent='导出 '+a.toUpperCase()+' · '+i+' / '+n;
+    }});
+    return ()=>{downloadBlob(blob,d.plan.title.replace(/[\\/:*?"<>|]/g,'_').slice(0,70)+'.'+a);state.notice='导出文件已生成';};
+  });
  }
  if(a==='save')return task('保存作品',async()=>{await persist();return ()=>{};});
  if(a==='revise'){

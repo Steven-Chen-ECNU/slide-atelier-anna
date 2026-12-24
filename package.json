@@ -1,6 +1,6 @@
 {
   "name": "anna-slides-studio",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,12 +12,18 @@
   "dependencies": {
     "css-tree": "^3.1.0",
     "dompurify": "^3.2.6",
-    "jsonrepair": "^3.15.0"
+    "html-to-image": "^2.3.3",
+    "jsonrepair": "^3.15.0",
+    "jspdf": "^4.2.1",
+    "pptxgenjs": "^4.0.1"
   },
   "devDependencies": {
     "@anna-ai/cli": "^0.1.77",
     "node": "^22.24.0",
     "playwright-core": "^1.66.1",
     "vite": "^5.4.21"
+  },
+  "overrides": {
+    "image-size": "2.4.0"
   }
 }

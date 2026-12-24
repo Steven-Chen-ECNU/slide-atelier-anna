@@ -1,6 +1,6 @@
 # Slide Atelier
 
-基于 Anna AI 的双引擎 HTML 演示工作台。用户输入需求后可使用智能推荐或手动选择专业模式、创意模式，编辑大纲，预览风格，生成、播放、修改、保存并下载 HTML。
+基于 Anna AI 的双引擎 HTML 演示工作台。用户输入需求后可使用智能推荐或手动选择专业模式、创意模式，编辑大纲，预览风格，生成、播放、修改、保存并下载 HTML、PDF 和图片型 PPTX。
 
 ## 运行
 
@@ -31,7 +31,7 @@ npm run build
 npx anna-app validate --manifest manifest.json --bundle bundle --strict
 npx anna-app login --host https://staging.anna.partners
 npx anna-app apps push --account https://staging.anna.partners --no-bundled-executas
-npx anna-app apps cut 0.1.0 --account https://staging.anna.partners
+npx anna-app apps cut 0.2.0 --account https://staging.anna.partners
 ~~~
 
 上传及送审需要 Verified Developer。公开安装还需要平台审核与发布。平台要求的权限和审核流程以官方文档为准。静态产物在 bundle/，清单为 manifest.json，商店资料为 app.json。没有第三方 API Key。请勿提交本机 Anna 凭证。
@@ -51,13 +51,14 @@ npx anna-app dev --slug anna-slides-studio --llm-app-slug anna-slides-studio --l
 npm test
 node tests/e2e.mjs
 node tests/security.mjs
+node tests/formats.mjs
 ~~~
 
-浏览器测试需要运行 Vite 于 127.0.0.1:5179，并安装 Edge 或通过 BROWSER_PATH 指定 Chromium。真实调用须显式设置 RUN_REAL_ANNA=1，测试脚本默认拒绝计费调用。详见 docs/validation.md。examples/ 含两份真实生成后经本地播放器规范化的 HTML，可离线打开，用左右键翻页。
+浏览器测试需要运行 Vite 于 127.0.0.1:5179，并安装 Edge 或通过 BROWSER_PATH 指定 Chromium。真实调用须显式设置 RUN_REAL_ANNA=1，测试脚本默认拒绝计费调用。详见 docs/validation.md。examples/ 含两份真实生成后经本地播放器规范化的 HTML，可离线打开，用左右键翻页。PDF 和图片型 PPTX 在浏览器内逐页截图生成。PPTX 内的文字和图形以整页图片保存。
 
 ## 安全与限制
 
-预览使用 Shadow DOM 隔离样式，并对 HTML、CSS、SVG 做净化。禁用模型脚本、外部网络和未经审核的活动内容，保留安全的 CSS 动画。浏览器需支持 CSS @scope。平台沙箱的下载与全屏行为需在真实安装环境验证。生成质量仍依赖所选 Anna 模型，复杂图表、事实、重叠和字体需要人工复核。基础几何检查无法替代完整视觉验收。资源仅支持参考文本和 HTML 导入。当前导出为 HTML，PDF、图片型 PPTX 和原生可编辑 PPTX 尚未实现。
+预览使用 Shadow DOM 隔离样式，并对 HTML、CSS、SVG 做净化。禁用模型脚本、外部网络和未经审核的活动内容，保留安全的 CSS 动画。浏览器需支持 CSS @scope。平台沙箱的下载与全屏行为需在真实安装环境验证。生成质量仍依赖所选 Anna 模型，复杂图表、事实、重叠和字体需要人工复核。基础几何检查无法替代完整视觉验收。资源仅支持参考文本和 HTML 导入。支持 HTML、PDF 和图片型 PPTX。原生可编辑 PPTX 尚未实现。导出依赖浏览器对 SVG foreignObject 和画布的支持，字体以当前设备实际可用字体为准。
 
 ## 来源
 
