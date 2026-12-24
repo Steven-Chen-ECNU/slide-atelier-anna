@@ -105,16 +105,21 @@ export async function generate(llm,{engine,style,brief,plan,shouldContinue=()=>t
   for(let i=0;i<plan.slides.length;i+=3)await batch(i,Math.min(i+3,plan.slides.length));
   return '<!doctype html><html><head><meta charset="utf-8"></head><body>'+output.innerHTML+'</body></html>';
 }
-export async function revise(llm,{engine,style,html,pageId,instruction,issues=[]}){
+export async function revise(llm,{engine,style,html,pageId,instruction,issues=[],appearance}){
   const t=document.createElement('template');t.innerHTML=html;
   const target=[...t.content.querySelectorAll('[data-slide-id]')].find(p=>p.getAttribute('data-slide-id')===pageId);
   if(!target)throw new Error('无法定位当前页');
   const sharedCSS=[...t.content.querySelectorAll('style')].map(s=>s.textContent).join('\n').slice(0,24000);
   const system=await enginePrompt(engine,style);
-  const raw=await llm.complete(msg(system+'\n[REVISE] 只重做指定页，输出完整 HTML 文档，内含一个带指定 data-slide-id 的 section 和该页全部 CSS。确保所有使用的类都有定义，保留原视觉风格、事实、精细图形。无需输出其他页。',JSON.stringify({pageId,instruction,issues,section:target.outerHTML,sharedCSS})),6144);
+  const raw=await llm.complete(msg(system+'\n[REVISE] 只重做指定页，输出完整 HTML 文档，内含一个带指定 id 和 data-slide-id 的 section 和该页全部 CSS。保留原有背景色、文字色、尺寸和视觉风格，除非用户明确要求更改。确保所有使用的类都有定义，保留事实和精细图形。无需输出其他页。',JSON.stringify({pageId,instruction,issues,appearance,section:target.outerHTML,sharedCSS})),6144);
   const p=document.createElement('template');p.innerHTML=extractHTML(raw);
   const replacement=p.content.querySelector('[data-slide-id]');
   if(!replacement || replacement.getAttribute('data-slide-id')!==pageId)throw new Error('修改结果页码无效');
+  if(!replacement.id)replacement.id=pageId;
+  if(appearance && !/背景|底色|配色|颜色|background|palette|colou?r/i.test(instruction)){
+    if(appearance.background)replacement.style.setProperty('background-color',appearance.background,'important');
+    if(appearance.color)replacement.style.setProperty('color',appearance.color,'important');
+  }
   p.content.querySelectorAll('script').forEach(s=>s.remove());
   const styles=[...p.content.querySelectorAll('style')].map(s=>s.textContent).join('\n');
   const local=styles.replace(/(^|[{},])\s*(?:html|body|:root)(?=[\s.#:{>,]|$)/g,'$1 :scope');

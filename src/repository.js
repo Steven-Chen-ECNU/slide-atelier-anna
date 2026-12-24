@@ -4,7 +4,7 @@ export class Repository {
    const revision=crypto.randomUUID(), prefix='deck:'+deck.id+':'+revision;
    const chunks=deck.html.match(/[\s\S]{1,24000}/g)||[''];
    for(let i=0;i<chunks.length;i++) await this.store.set(prefix+':'+i,chunks[i]);
-   const {html,...meta}=deck;
+   const {html,previousHTML,...meta}=deck;
    const key='index:'+deck.id, old=await this.store.get(key);
    await this.store.set(key,{...meta,revision,prefix,parts:chunks.length,updated:new Date().toISOString()},old.etag);
  }

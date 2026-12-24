@@ -63,6 +63,9 @@ function render(){
   const summary=document.createElement('summary');summary.textContent='本次会话用量 · '+calls.length+' 次调用'+(known.length?' · '+known.reduce((s,c)=>s+c.quota,0).toFixed(2)+' CU':' · 额度未返回');
   const list=document.createElement('pre');list.textContent=JSON.stringify(calls,null,2);
   details.append(summary,list);document.querySelector('.editor').append(details);
+  if(d.previousHTML){
+    document.querySelector('.playbar').insertAdjacentHTML('beforeend',button('撤销修改','undo','secondary'));
+  }
  } else if(state.view==='history'){
   shell('<section class="panel wide"><span class="eyebrow">LIBRARY</span><h2>我的作品</h2><div id="library">正在加载…</div><div class="actions">'+button('＋ 新建作品','home')+'</div></section>');
   repo.list().then(items=>{if(state.view!=='history')return;document.querySelector('#library').innerHTML=items.length?items.map(d=>'<div class="libraryrow"><div><strong>'+esc(d.plan.title)+'</strong><small>'+esc(new Date(d.updated).toLocaleString())+' · '+esc(d.engine)+'</small></div>'+button('打开','open','secondary','data-id="'+esc(d.id)+'"')+'</div>').join(''):'<p class="muted">还没有保存的作品。</p>';}).catch(fail);
@@ -114,6 +117,10 @@ async function action(a,el){
  });
  if(a==='open')return task('打开作品',async()=>{const d=await repo.load(el.dataset.id);return ()=>{state.deck=d;state.page=0;state.view='editor';};});
  if(a==='prev'||a==='next'){mainPlayer?.go(state.page+(a==='next'?1:-1));showQA();return;}
+ if(a==='undo'&&state.deck?.previousHTML){
+  const d=state.deck;d.html=d.previousHTML;delete d.previousHTML;state.notice='已恢复修改前版本';
+  return task('保存恢复版本',async()=>{await repo.save(d);return ()=>{state.notice='已恢复修改前版本';};});
+ }
  if(a==='present'){try{await document.querySelector('#stage').requestFullscreen();}catch{state.notice='宿主未允许全屏，可在当前窗口播放。';render();}return;}
  if(a==='download'){
   const blob=new Blob([exportHTML(state.deck.html)],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=state.deck.plan.title.replace(/[\\/:*?"<>|]/g,'_').slice(0,70)+'.html';link.click();setTimeout(()=>URL.revokeObjectURL(url),5000);return;
@@ -122,7 +129,12 @@ async function action(a,el){
  if(a==='revise'){
   const instruction=document.querySelector('#instruction').value.trim();if(!instruction)return;
   const d=state.deck,pageId='slide-'+(state.page+1),issues=mainPlayer.inspect();
-  return task('修改当前页',async()=>{const html=await revise(transport,{...d,pageId,instruction,issues});return async()=>{d.previousHTML=d.html;d.html=html;try{await persist();}catch(e){state.error='保存失败 · '+e.message;}};});
+  const page=mainPlayer.pages[state.page];let background='';
+  for(let e=page;e && e!==mainPlayer.stage;e=e.parentElement){
+    const c=getComputedStyle(e);if(c.backgroundColor!=='rgba(0, 0, 0, 0)' && c.backgroundColor!=='transparent'){background=c.backgroundColor;break;}
+  }
+  const appearance={background,color:getComputedStyle(page).color};
+  return task('修改当前页',async()=>{const html=await revise(transport,{...d,pageId,instruction,issues,appearance});return async()=>{d.previousHTML=d.html;d.html=html;try{await persist();}catch(e){state.error='保存失败 · '+e.message;}};});
  }
 }
 app.addEventListener('click',e=>{
