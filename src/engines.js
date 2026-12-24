@@ -5,20 +5,26 @@ export const ENGINES=['professional','creative'];
 const routeRules='professional 适合商业、学术、技术、数据和工作总结。creative 适合发布会、艺术、品牌和视觉演讲。综合目的、受众、密度、数据、视觉和指定风格判断。';
 const msg=(system,user)=>[{role:'system',content:system},{role:'user',content:user}];
 export async function outline(llm,brief,mode='auto'){
-  const prompt='[OUTLINE] 你是演示策划。'+routeRules+' 手动模式优先。返回 JSON 对象 {"engine":"professional|creative","reason":"中文理由","title":"标题","slides":[{"title":"页标题","points":["事实或论点"],"visual":"视觉建议"}]}。忠实使用提供的信息，缺数据标记未知。指定页数必须满足。';
-  const r=parseJSON(await llm.complete(msg(prompt,JSON.stringify({brief,mode})),4096));
+  const index=await getFrontIndex();
+  const styles={professional:professional.map(({id,label})=>({id,label})),creative:index.map(({slug,name,tagline})=>({id:slug,label:name,tagline}))};
+  const prompt='[OUTLINE] 你是演示策划。'+routeRules+' 手动模式优先。根据主题、受众和内容密度推荐对应引擎的一个视觉风格，recommendedStyle 必须使用目录里的 id。pages 为 null 时自行判断合适页数，通常 4–12 页，复杂内容可更多，范围 1–40。若需求正文明确指定页数则遵循，表单自定义页数优先。指定页数时严格满足。返回 JSON 对象 {"engine":"professional|creative","reason":"面向用户的中文推荐理由","recommendedStyle":"风格 id","title":"标题","slides":[{"title":"页标题","points":["事实或论点"],"visual":"视觉建议"}]}。忠实使用提供的信息，缺数据标记未知。每页要点简洁。';
+  const r=parseJSON(await llm.complete(msg(prompt,JSON.stringify({brief,mode,styles})),Number(brief.pages)>16?8192:4096));
   if(!Array.isArray(r.slides)||!r.slides.length||r.slides.length>40) throw new Error('大纲页数无效');
-  if(r.slides.length!==Number(brief.pages)) throw new Error('大纲页数与要求不符，请重新生成');
+  if(brief.pages!=null && r.slides.length!==Number(brief.pages)) throw new Error('大纲页数与要求不符，请重新生成');
   if(r.slides.some(s=>!s || typeof s.title!=='string')) throw new Error('大纲页面格式无效');
-  return {title:String(r.title||'演示文稿'),engine:ENGINES.includes(mode)?mode:ENGINES.includes(r.engine)?r.engine:'professional',reason:String(r.reason||'默认专业模式'),slides:r.slides.map((s,i)=>({...s,id:'slide-'+(i+1),points:Array.isArray(s.points)?s.points.map(String):[]}))};
+  const engine=ENGINES.includes(mode)?mode:ENGINES.includes(r.engine)?r.engine:'professional';
+  const recommendedStyle=styles[engine].some(s=>s.id===r.recommendedStyle)?r.recommendedStyle:null;
+  return {title:String(r.title||'演示文稿'),engine,recommendedStyle,reason:String(r.reason||'默认专业模式'),slides:r.slides.map((s,i)=>({...s,id:'slide-'+(i+1),points:Array.isArray(s.points)?s.points.map(String):[]}))};
 }
 export async function styleChoices(llm,engine,brief,plan){
-  if(engine==='professional') return professional.map(x=>({id:x.id,label:x.label}));
+  if(engine==='professional') return [...professional].sort((a,b)=>Number(b.id===plan.recommendedStyle)-Number(a.id===plan.recommendedStyle)).map(x=>({id:x.id,label:x.label,recommended:x.id===plan.recommendedStyle}));
   const index=await getFrontIndex();
   const compact=index.map(({slug,name,tagline,mood,best_for})=>({slug,name,tagline,mood,best_for}));
   const r=parseJSON(await llm.complete(msg('[SHORTLIST] 根据用户内容选择三种差异明显的风格，只输出 JSON {"ids":["slug","slug","slug"]}。只从给定索引选择。',JSON.stringify({brief,plan,index:compact})),1000));
-  const ids=[...new Set([...(Array.isArray(r.ids)?r.ids:[]),...index.map(x=>x.slug)])].filter(id=>index.some(x=>x.slug===id)).slice(0,3);
-  return ids.map(id=>({id,label:index.find(x=>x.slug===id).name}));
+  const valid=id=>index.some(x=>x.slug===id);
+  const ids=[...new Set([plan.recommendedStyle,...(Array.isArray(r.ids)?r.ids:[]),...index.map(x=>x.slug)])].filter(valid).slice(0,3);
+  const preferred=valid(plan.recommendedStyle)?plan.recommendedStyle:ids[0];
+  return ids.map(id=>({id,label:index.find(x=>x.slug===id).name,recommended:id===preferred}));
 }
 export async function previewStyles(llm,engine,choices,brief,plan){
   // The professional styles have stable upstream design specifications.
@@ -32,7 +38,7 @@ export async function previewStyles(llm,engine,choices,brief,plan){
     html=extractHTML(await llm.complete(msg(system,JSON.stringify({brief,title:plan.title,first:plan.slides[0],specs})),4096));
   }catch(e){
     if(!/截断|未完整|[Mm]ax[Tt]okens/.test(e.message))throw e;
-    return specs.map(c=>styleStudy({id:c.id,label:c.label},plan,c.preview));
+    return specs.map(c=>styleStudy(choices.find(x=>x.id===c.id),plan,c.preview));
   }
   const t=document.createElement('template');t.innerHTML=html;
   const styles=[...t.content.querySelectorAll('style')].map(s=>s.outerHTML).join('');

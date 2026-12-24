@@ -6,6 +6,7 @@ try{
  await p.goto('http://localhost:5181/');
  const f=p.frameLocator('iframe[src*="/anna-apps/"]');await f.locator('[data-action="start"]').click();
  await f.locator('#brief').fill('请制作一份面向计算机本科生的 AI Agent 技术科普，介绍架构、工具调用和记忆。');
+ await f.locator('#page-mode').selectOption('manual');
  await f.locator('#pages').fill('4');
  await f.locator('[data-action="outline"]').click();
  const frame=p.frames().find(x=>x.url().includes('/anna-apps/'));

@@ -21,6 +21,7 @@ try{
   const start=Date.now();
   const brief=await readFile('../ppt-bench/final/PPT-15/prompt-'+n+'.txt','utf8');
   await frame.locator('#brief').fill(brief);
+  await frame.locator('#page-mode').selectOption('manual');
   await frame.locator('#pages').fill('8');
   await frame.locator('[data-mode="'+mode+'"]').click();
   await frame.locator('[data-action="outline"]').click();

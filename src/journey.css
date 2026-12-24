@@ -1,4 +1,7 @@
-.welcome{min-height:min(570px,75vh);display:grid;grid-template-columns:1fr 1.06fr;align-items:center;gap:24px;padding:clamp(28px,5vw,76px);border-radius:24px;background:#203f35;color:#f8f2df;overflow:hidden;position:relative}
+.welcome{min-height:min(570px,75vh);display:grid;grid-template-columns:1fr 1.06fr;align-items:center;gap:24px;padding:clamp(28px,5vw,76px);border-radius:24px;background:linear-gradient(125deg,#203f35,#204b3b 60%,#315944);color:#f8f2df;overflow:hidden;position:relative;isolation:isolate}
+.welcome::before{content:"";position:absolute;inset:-35%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 74% 44%,#84b58c38,transparent 35%),radial-gradient(ellipse at 48% 79%,#e6a46b20,transparent 28%);animation:ambient-drift 12s ease-in-out infinite alternate}
+.welcome-wave{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.38;mask-image:linear-gradient(90deg,transparent 15%,#000 64%)}
+.wave-bar{transform-box:fill-box;transform-origin:center;animation:wave-beat var(--speed,3s) ease-in-out var(--delay,0s) infinite alternate}
 .welcome-copy{position:relative;z-index:1;animation:welcome-enter .65s ease both}
 .welcome-kicker{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:2.2px;font-weight:700;color:#c0d4b7}
 .welcome-kicker span{height:2px;width:26px;background:#ee946e}
@@ -6,14 +9,20 @@
 .welcome p{max-width:440px;color:#d0dfca;font-size:clamp(15px,1.4vw,20px);line-height:1.75;margin:0 0 28px}
 .welcome-start{border:1px solid #f4c28e;border-radius:12px;background:#f3c18b;color:#263e30;font-weight:750;padding:13px 22px;display:inline-flex;align-items:center;gap:24px;box-shadow:0 5px 20px #101f1933;transition:transform .2s,background .2s}
 .welcome-start:hover{background:#ffdbab;transform:translateY(-2px)}
-.welcome-start span{font-size:20px;line-height:1}
-.welcome-art{min-width:0;align-self:stretch;display:grid;place-items:center;background:radial-gradient(ellipse at 52% 43%,#52775f 0%,#284c3c 54%,transparent 75%);border-radius:24px}
+.welcome-start span{font-size:20px;line-height:1;transition:transform .2s}
+.welcome-start:hover span{transform:translateX(4px)}
+.welcome-art{min-width:0;align-self:stretch;display:grid;place-items:center;border-radius:24px;position:relative}
+.art-parallax{width:100%;display:grid;place-items:center;transform:translate(var(--px,0),var(--py,0));transition:transform .35s ease-out}
 .welcome-art svg{width:100%;max-width:560px;overflow:visible}
-.art-layer{transform-box:fill-box;transform-origin:center;animation:layer-float 5s ease-in-out infinite}
-.art-back{animation-delay:-1.2s}.art-mid{animation-delay:-.6s}
+.slide-layer{transform-box:fill-box;transform-origin:center;animation:slide-drift 4.8s ease-in-out infinite}
+.layer-three{animation-delay:-1.8s}.layer-two{animation-delay:-.9s}
+.orbit-lines{animation:orbit-flow 12s linear infinite}
 .art-spark{animation:spark-pulse 3s ease-in-out infinite;transform-origin:center}
 @keyframes welcome-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes layer-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes slide-drift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(1.2deg)}}
+@keyframes wave-beat{from{transform:scaleY(.42);opacity:.48}to{transform:scaleY(1.45);opacity:1}}
+@keyframes ambient-drift{from{transform:translate(-3%,-2%) rotate(-3deg)}to{transform:translate(4%,3%) rotate(4deg)}}
+@keyframes orbit-flow{to{stroke-dashoffset:-52}}
 @keyframes spark-pulse{0%,100%{opacity:.7}50%{opacity:1}}
 .journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;margin:0 auto 24px;gap:0;max-width:1100px}
 .journey li{position:relative;display:flex;align-items:center;gap:10px;padding:10px 8px 10px 0;color:#718078;min-width:0}
@@ -26,6 +35,9 @@
 .homegrid{max-width:1100px;margin-left:auto;margin-right:auto}
 .inputpanel [data-action="outline"]{border:1px solid #244b3e;background:#244b3e;color:#fff;border-radius:10px;padding:10px 17px;font-weight:650}
 .inputpanel [data-action="outline"]:hover{background:#32624e}
+.fields [hidden]{display:none!important}
+.recommend-badge{display:inline-block;margin:4px 5px 0;padding:2px 7px;border-radius:12px;background:#dce9d5;color:#345b40;font-size:11px;font-weight:700}
+.stylecard small{display:block}
 @media(max-width:760px){
  .welcome{grid-template-columns:1fr;gap:8px;min-height:0;padding:25px}
  .welcome-art{max-height:240px}.welcome-art svg{max-height:240px}
@@ -33,4 +45,4 @@
  .journey li:not(:last-child)::after{position:absolute;top:26px;left:38px;right:8px;margin:0}
  .journey .step-copy strong{font-size:12px}.journey .step-copy small{display:none}
 }
-@media(prefers-reduced-motion:reduce){.welcome-copy,.art-layer,.art-spark{animation:none}.welcome-start{transition:none}}
+@media(prefers-reduced-motion:reduce){.welcome-copy,.welcome::before,.wave-bar,.slide-layer,.orbit-lines,.art-spark{animation:none}.welcome-start,.welcome-start span,.art-parallax{transition:none}.art-parallax{transform:none}}

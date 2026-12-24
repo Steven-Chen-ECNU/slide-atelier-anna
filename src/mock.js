@@ -13,9 +13,9 @@ export class MockTransport {
   const system=messages[0].content, data=JSON.parse(messages[1].content);
   this.calls.push({model:'offline-fixture',quota:0});
   if(system.includes('[OUTLINE]')){
-    const b=data.brief, n=Math.max(1,Math.min(20,Number(b.pages)||8));
+    const b=data.brief, n=Math.max(1,Math.min(40,Number(b.pages)||(/(\d+)\s*页/.exec(b.text)?.[1] ? Number(/(\d+)\s*页/.exec(b.text)[1]) : b.text.length>100?10:6)));
     const title=b.text.slice(0,45), engine=data.mode==='auto' ? (/发布|艺术|品牌|创意/.test(b.text)?'creative':'professional'):data.mode;
-    return JSON.stringify({title,engine,reason:'离线规则模拟，真实路由由 Anna 判断',slides:Array.from({length:n},(_,i)=>({title:i===0?title:['背景与目标','核心概念','工作机制','关键分析','案例与应用','实践建议','总结与展望'][(i-1)%7],points:[b.text.slice(0,55),'根据用户资料进一步展开'],visual:'自由排版'}))});
+    return JSON.stringify({title,engine,recommendedStyle:engine==='creative'?'biennale-yellow':'canvas',reason:'离线规则模拟，真实路由由 Anna 判断',slides:Array.from({length:n},(_,i)=>({title:i===0?title:['背景与目标','核心概念','工作机制','关键分析','案例与应用','实践建议','总结与展望'][(i-1)%7],points:[b.text.slice(0,55),'根据用户资料进一步展开'],visual:'自由排版'}))});
   }
   if(system.includes('[SHORTLIST]')) return JSON.stringify({ids:data.index.slice(0,3).map(x=>x.slug)});
   if(system.includes('[PREVIEWS]')){
